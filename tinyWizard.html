@@ -22,6 +22,16 @@
 
     /* Abstand zwischen untereinander stehenden Feldern (Puzzle 1 / Puzzle 2) */
     .row--photos { row-gap: calc(40 * var(--u)); }
+
+    /* Tiny Wizard – Bild vollständig anzeigen */
+
+.row .wizard-scene {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
   </style>
 </head>
 <body>
@@ -48,14 +58,13 @@
       <h2>Challenge</h2>
       <p>Tiny Wizard is a single-player VR game. As a shrunken wizard, the main goal is to use your powers to grow to normal size again.</p>
       <div class="row row--1">
-        <!-- VIDEO 1: Szene des Spiels oder zusammengeschnittene Videos der Kernfunktion.
-             Statt Video ein Bild? Dann die <video>-Zeile ersetzen durch:
-             <img src="images/TinyWizard/Scene.png" alt="Scene from Tiny Wizard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
-        <div class="video-slot media" style="--ar: 2257 / 1237">
-          <img  src="images/Wizard/TinyWizard_SceneView.png">
-          <span class="video-label">Screen of the scene</span>
-        </div>
-      </div>
+  <img
+    class="wizard-scene"
+    src="images/Wizard/TinyWizard_SceneView.png"
+    alt="Tiny Wizard Scene"
+  >
+</div>
+<small class="image-credit">Scene created by team members</small>
     </section>
 
     <!-- ===== CHALLENGE (Story) ===== -->
