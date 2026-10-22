@@ -1,0 +1,420 @@
+/* ============================================================
+   Startseite (Desktop), gebaut auf einen 1440px breiten Figma-Frame.
+   Alle Maße sind Figma-Pixel und skalieren mit der Fensterbreite:
+   calc(36 * var(--u))  =  36px im Figma-Frame.
+   ============================================================ */
+:root {
+  --u: calc(100cqw / 1440);   /* 1 Figma-Pixel */
+
+  --accent: #D8C8B4;
+  --h1: #6E7C61;
+  --h2: #2F4A3A;
+  --h3: #536653;
+  --placeholder: #E6E6E6;
+
+  /* ---- Abstände: gelten überall gleich, hier zentral ändern ---- */
+  --margin:         calc(80 * var(--u));    /* Rand links/rechts */
+  --gap-block:      calc(120 * var(--u));   /* zwischen zwei Abschnitten */
+  --gap-head-text:  calc(24 * var(--u));    /* Überschrift -> Absatz */
+  --gap-head-media: calc(48 * var(--u));    /* Überschrift -> Bilder */
+  --gap-text-media: calc(56 * var(--u));    /* Absatz -> Button / Bild */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; background: #fff; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: #000;
+}
+
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+
+/* Wrapper: skaliert bis 1920px, danach zentriert */
+.page {
+  container-type: inline-size;
+  position: relative;
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow-x: clip;   /* clip statt hidden, sonst bleibt die Navigation nicht oben haften */
+}
+
+h2 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: calc(40 * var(--u));
+  line-height: calc(48 * var(--u));
+  color: var(--h2);
+}
+
+/* ================= NAVIGATION (bleibt oben) ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: calc(96 * var(--u));
+  background: var(--accent);
+  transition: box-shadow 0.25s;
+}
+.site-header.is-solid { box-shadow: 0 calc(6 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.22); }
+
+/* 4 gleich breite Spalten zwischen den Rändern */
+.nav {
+  position: absolute;
+  top: 0;
+  left: var(--margin);
+  right: var(--margin);
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+}
+.nav a {
+  position: relative;
+  z-index: 1;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: calc(32 * var(--u));
+  line-height: calc(40 * var(--u));
+  white-space: nowrap;
+  color: var(--h1);
+}
+.nav a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* helle Pille: zeigt die aktuelle Stelle an, Position/Größe setzt script.js */
+.nav-pill {
+  position: absolute;
+  z-index: 0;
+  left: 0; top: 0;
+  width: 0; height: 0;
+  background: #E8E1D5;
+  border-radius: 999px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  height: calc(927 * var(--u));
+  margin-top: calc(-96 * var(--u));   /* Hero beginnt ganz oben, die Navigation liegt darüber */
+  background: var(--accent);
+  overflow: hidden;
+}
+.hero h1 { position: absolute; inset: 0; font-family: 'Manrope', sans-serif; color: var(--h1); }
+
+.hero-portfolio {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(254 * var(--u));
+  text-align: center;
+  font-weight: 700;
+  font-size: calc(232 * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Vorname links, Nachname rechts, dazwischen steht das Foto */
+.hero-name {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(502 * var(--u));
+  display: grid;
+  grid-template-columns: 1fr calc(285 * var(--u)) 1fr;
+  font-weight: 600;
+  font-size: calc(96 * var(--u));
+  line-height: 1;
+}
+.hero-name span:first-child { text-align: right; }
+.hero-name span:last-child  { grid-column: 3; text-align: left; }
+
+/* Foto (freigestellt) steht unten mittig und liegt vor dem Text */
+.hero-photo {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  height: calc(766 * var(--u));
+  width: auto;
+  transform: translateX(-50%);
+}
+
+.hero-tag {
+  position: absolute;
+  bottom: calc(32 * var(--u));
+  width: calc(400 * var(--u));
+  text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: calc(32 * var(--u));
+  line-height: calc(40 * var(--u));
+  color: var(--h2);
+}
+.hero-tag--left  { left: calc(60 * var(--u)); }
+.hero-tag--right { right: calc(30 * var(--u)); }
+
+/* ================= ABOUT ================= */
+.about {
+  padding: var(--gap-block) var(--margin) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(360 * var(--u));
+  column-gap: calc(80 * var(--u));
+  align-items: center;
+}
+.about h2 {
+  font-weight: 600;
+  font-size: calc(48 * var(--u));
+  line-height: calc(58 * var(--u));
+}
+.about p {
+  margin-top: var(--gap-head-text);
+  font-size: calc(36 * var(--u));
+  line-height: calc(45 * var(--u));
+  text-align: justify;
+}
+.about-photo {
+  width: calc(360 * var(--u));
+  height: calc(360 * var(--u));
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+.about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(462 * var(--u));
+  height: calc(100 * var(--u));
+  margin-top: var(--gap-text-media);
+  background: var(--accent);
+  font-weight: 500;
+  font-size: calc(36 * var(--u));
+  box-shadow: 0 calc(5 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+.button:hover { transform: translateY(calc(-3 * var(--u))); }
+
+/* ================= SELECTED WORK ================= */
+.work {
+  margin-top: var(--gap-block);
+  padding: 0 var(--margin);
+  scroll-margin-top: calc(56 * var(--u));
+}
+.work h2 + .work-grid { margin-top: var(--gap-head-media); }
+
+/* 3 Spalten, untere Reihe mittig versetzt */
+.work-grid { position: relative; height: calc(886 * var(--u)); margin: 0 calc(-1 * var(--margin)); }
+
+.project {
+  position: absolute;
+  width: calc(440 * var(--u));
+  height: calc(440 * var(--u));
+}
+.p-cosmo   { left: calc(73.3 * var(--u));  top: 0; }
+.p-trevi   { left: calc(500 * var(--u));   top: 0; }
+.p-fateway { left: calc(926.7 * var(--u)); top: 0; }
+.p-cozy    { left: calc(286.7 * var(--u)); top: calc(446 * var(--u)); }
+.p-wizard  { left: calc(713.3 * var(--u)); top: calc(446 * var(--u)); }
+
+/* Kreis: beiger Rand + Schatten, Bild darin */
+.project-img {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: calc(340 * var(--u));
+  height: calc(340 * var(--u));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: calc(14 * var(--u)) solid var(--accent);
+  background: var(--accent);
+  box-shadow: 0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.project-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.project:hover .project-img { transform: translate(-50%, -50%) scale(1.05); }
+
+/* Cosmo: beiger Kreis + freigestellte Figur (PNG), beim Hovern wechselt das Bild */
+.project--cutout .project-img img {
+  object-fit: contain;
+  object-position: 50% 100%;
+  transition: opacity 0.25s ease;
+}
+.project--cutout .img-hover { opacity: 0; }
+.project--cutout:hover .img-hover { opacity: 1; }
+.project--cutout:hover .img-default { opacity: 0; }
+
+/* Beschriftung auf dem Bogen über dem Kreis */
+.project svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.project svg text {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 32px;   /* SVG-Einheiten (Box ist 440 breit), skaliert mit */
+  fill: var(--h3);
+}
+
+/* ================= CONTACTS ================= */
+.contact {
+  margin-top: var(--gap-block);
+  height: calc(409 * var(--u));
+  padding: calc(84 * var(--u)) 0 0 var(--margin);
+  background: var(--accent);
+  border-top: calc(5 * var(--u)) solid rgba(0, 0, 0, 0.12);
+  border-bottom: calc(5 * var(--u)) solid rgba(0, 0, 0, 0.12);
+}
+.contact h2 { margin-bottom: calc(64 * var(--u)); }
+.contact p { font-size: calc(32 * var(--u)); line-height: calc(50 * var(--u)); }
+.contact .label { color: var(--h3); }
+.contact a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* Hover-Effekt für 3D Modelling */
+
+.p-cozy .project-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+/* Standard: Tagesbild sichtbar */
+.p-cozy .img-default {
+  opacity: 1;
+}
+
+/* Nachtbild zunächst unsichtbar */
+.p-cozy .img-hover {
+  opacity: 0;
+}
+
+/* Beim Hover: Tagesbild ausblenden */
+.p-cozy:hover .img-default {
+  opacity: 0;
+}
+
+/* Beim Hover: Nachtbild einblenden */
+.p-cozy:hover .img-hover {
+  opacity: 1;
+}
+
+/* ====================================
+   TREVI – ZWEI ÜBERLAPPENDE SCREENS
+   ==================================== */
+
+.p-trevi .project-img {
+  background: var(--accent);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Beide Screens */
+.p-trevi .project-img .trevi-card {
+  position: absolute;
+
+  width: 55%;
+  height: 73%;
+
+  object-fit: cover;
+  object-position: top center;
+
+  border-radius: calc(25 * var(--u));
+
+  box-shadow:
+    0 calc(5 * var(--u))
+    calc(12 * var(--u))
+    rgba(0, 0, 0, 0.2);
+
+  transition:
+    left 0.55s ease,
+    top 0.55s ease,
+    transform 0.55s ease;
+
+  pointer-events: none;
+}
+
+/* HOME – vorne links */
+.p-trevi .trevi-card--home {
+  left: 11%;
+  top: 29%;
+
+  transform: rotate(-12deg) scale(1);
+  z-index: 2;
+}
+
+/* CHALLENGES – hinten rechts */
+.p-trevi .trevi-card--challenges {
+  left: 42%;
+  top: 34%;
+
+  transform: rotate(12deg) scale(0.95);
+  z-index: 1;
+}
+
+/* ====================================
+   HOVER – POSITIONEN TAUSCHEN
+   ==================================== */
+
+/* Home wandert nach hinten rechts */
+.p-trevi:hover .trevi-card--home {
+  left: 42%;
+  top: 34%;
+
+  transform: rotate(12deg) scale(0.95);
+  z-index: 1;
+}
+
+/* Challenges wandert nach vorne links */
+.p-trevi:hover .trevi-card--challenges {
+  left: 11%;
+  top: 29%;
+
+  transform: rotate(-12deg) scale(1);
+  z-index: 2;
+}
+
+/* FATEWAY */
+.p-fateway .project-img img {
+  transition: transform 0.6s ease;
+}
+
+.p-fateway:hover .project-img img {
+  transform: rotate(12deg) scale(1.15);
+}
+
+/* TINY WIZARD */
+.p-wizard .project-img img {
+  transition:
+    transform 0.6s ease,
+    filter 0.6s ease;
+}
+
+.p-wizard:hover .project-img img {
+  transform: scale(1.12);
+  filter: brightness(1.2) saturate(1.4);
+}
+
+/* Magischer Lichtschein */
+.p-wizard .project-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(170, 100, 255, 0.3) 0%,
+    transparent 70%
+  );
+
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.p-wizard:hover .project-img::after {
+  opacity: 1;
+}

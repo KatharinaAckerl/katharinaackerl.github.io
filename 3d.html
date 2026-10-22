@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Design – Katharina Ackerl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
+
+  <!-- Nur für die 3D-Seite: Größen der Bildfelder (in Figma-Pixeln). Sonst gilt alles aus case-study.css -->
+  <style>
+    html { scroll-behavior: smooth; }
+    .cs-main section[id] { scroll-margin-top: calc(40 * var(--u)); }
+
+    /* Menü oben: 4 gleich breite Spalten, Text mittig */
+    .subnav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: calc(28 * var(--u));
+      line-height: calc(34 * var(--u));
+      color: var(--h3);
+    }
+    .subnav a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+
+    /* Abstand zwischen untereinander stehenden Fotos */
+    .row--photos { row-gap: calc(40 * var(--u)); }
+
+    .slot--room  { --sw: 1090; --sh: 612; }     /* Cozy Place: die zwei Raum-Bilder */
+    .slot--toy {
+  --sw: 850;
+  --sh: 700;
+}
+
+.slot--toy img {
+  transform: rotate(90deg);
+  width: calc(700 * var(--u));
+  height: calc(850 * var(--u));
+  max-width: none;
+
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+
+  translate: -50% -50%;
+  object-fit: contain;
+}   /* Play Toy: großes Hochformat-Bild */
+    .slot--toy-s { --sw: 600;  --sh: 330; }     /* Play Toy: die zwei kleinen Bilder */
+    .slot--duck  { --sw: 580;  --sh: 510; }     /* Duck Off Thief: die zwei Bilder */
+    .slot--room img, .slot--toy img, .slot--toy-s img, .slot--duck img { object-position: 50% 50%; }
+
+    /* Video Lizzy: mittig, schmaler als die Seite */
+    .video-slot--mid {
+      width: calc(880 * var(--u));
+      margin-left: auto;
+      margin-right: auto;
+      aspect-ratio: 880 / 473;
+      background: var(--placeholder);
+    }
+    .video-slot--mid.has-video { background: none; }
+
+    .video-slot--mid .video-label { text-align: center; }
+
+    /* großes Bild und danach das Bilderpaar: gleicher Abstand wie zwischen gestapelten Bildern */
+    .row + .row { margin-top: var(--gap-item); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <header class="cs-header">
+    <p class="kicker">Project Case Study</p>
+    <h1>3D Design/Modelling</h1>
+    <p class="tags">Blender</p>
+  </header>
+
+  <main class="cs-main">
+
+    <!-- ===== MENÜ ===== -->
+    <nav class="subnav" aria-label="Sections">
+      <a href="#cozy-place">Cozy Place</a>
+      <a href="#rigging">Rigging</a>
+      <a href="#play-toy">Play Toy</a>
+      <a href="#duck-off-thief">Duck Off Thief</a>
+    </nav>
+
+    <!-- ===== COZY PLACE ===== -->
+    <section class="block" id="cozy-place">
+      <h2>Cozy Place</h2>
+      <p>A cozy place can be somewhere you feel comfortable, enjoy your favorite hobby, or simply want to be.<br>As a dancer for over 11 years, my cozy place is the stage where I perform with my dance group. I have been dancing on this stage since childhood, and it holds many special memories. It is a place where I feel free and can truly be myself.<br>For this project, I recreated this special place in 3D.</p>
+      <div class="row row--1 row--photos">
+        <!-- BILD 1: Saal bei Tag -->
+        <div class="slot slot--room"><img src="images/3d/cozy place day pic.png" alt="3D recreation of the stage and hall – daylight"></div>
+        <!-- BILD 2: Saal bei Nacht (Bühnenlicht) -->
+        <div class="slot slot--room"><img src="images/3d/cozy place night pic.png" alt="3D recreation of the stage and hall – stage lighting"></div>
+      </div>
+    </section>
+
+    <!-- ===== LIZZY RIGGING ===== -->
+    <section class="block" id="rigging">
+      <h2>Lizzy Rigging</h2>
+      <p>In this course, we learned the basics of character rigging. I created both FK and IK rigs for Lizzy and worked with custom controls and facial expressions to bring the character to life.</p>
+      <!-- VIDEO 1: 3D Lizzy Video (IK/FK Rig + Emotions) -->
+      <div class="row row--1">
+        <div class="video-slot video-slot--mid">
+          <video controls playsinline preload="metadata" src="images/3d/Lizzy_Video.mp4"></video>
+          <span class="video-label">3D Lizzy Video of<br>IK/FK Rig + Emotions</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLAY TOY ===== -->
+    <section class="block" id="play-toy">
+      <h2>Play Toy</h2>
+      <p>This playful toy was one of my first 3D modeling projects.<br>I experimented with different shapes and objects, focusing on small details to make the model more interesting.</p>
+      <div class="row row--1">
+        <!-- BILD 3: der ganze Marktstand (Hochformat) -->
+        <div class="slot slot--toy"><img src="images/3d/Einkaufsstand.png" alt="3D market stall toy" ></div>
+      </div>
+      <div class="row row--2">
+        <!-- BILD 4-5: zwei Details (links Kasse mit Korb, rechts Regal) -->
+        <div class="slot slot--toy-s"><img src="images/3d/Toy nah.png" alt="Detail: cash register and basket"></div>
+        <div class="slot slot--toy-s"><img src="images/3d/Toy Kassa.png" alt="Detail: shelf with goods"></div>
+      </div>
+    </section>
+
+    <!-- ===== DUCK OFF THIEF ===== -->
+    <section class="block" id="duck-off-thief">
+      <h2>Duck Off Thief</h2>
+      <p>Duck Off Thief is a game where players control a little rubber duck trying to escape from a deserted island and return to its bathtub.<br>For this project, I was responsible for creating the 3D duck character.</p>
+      <div class="row row--2">
+        <!-- BILD 6-7: die Ente (links von der Seite, rechts näher) -->
+        <div class="slot slot--duck"><img src="images/3d/Ente.png" alt="3D rubber duck on the island"></div>
+        <div class="slot slot--duck"><img src="images/3d/Ente seitlich.png" alt="3D rubber duck, close-up"></div>
+      </div>
+    </section>
+
+    <!-- ===== PROJEKT-NAVIGATION ===== -->
+    <nav class="block project-nav" aria-label="Projects">
+      <a class="button" href="fateway.html">Previous Project</a>
+      <a class="button" href="index.html">Back to Home</a>
+      <a class="button" href="tinyWizard.html">Next Project</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="animations.js"></script>
+</body>
+</html>

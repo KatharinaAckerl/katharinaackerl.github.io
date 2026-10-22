@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katharina Ackerl – Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== NAVIGATION (bleibt oben fixiert) ===== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a data-nav="home"    href="#top">HOME</a>
+      <a data-nav="about"   href="#about">About Me</a>
+      <a data-nav="work"    href="#work">Selected Work</a>
+      <a data-nav="contact" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <h1>
+      <span class="hero-portfolio">Portfolio</span>
+      <span class="hero-name"><span>Katharina</span><span>Ackerl</span></span>
+    </h1>
+
+    <!-- BILD 1: Foto von dir, freigestellt (PNG mit transparentem Hintergrund, vorher zuschneiden) -->
+    <img class="hero-photo" src="images/Sonstiges/Ich_geschnitten.png" alt="Katharina Ackerl" onerror="this.remove()">
+
+    <p class="hero-tag hero-tag--left">Media Technology &amp;<br>Design Student</p>
+    <p class="hero-tag hero-tag--right">Visual Design · Video ·<br>Interactive Media</p>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="about-text">
+      <h2>Hi, I’m Katharina</h2>
+      <p>I’m a Media Technology &amp; Design student from Austria interested in creating visual and interactive experiences across different media.</p>
+      <a class="button" href="aboutMe.html">More About Me!</a>
+    </div>
+    <!-- BILD 2: Porträt (wird als Kreis zugeschnitten, einfach ein normales Foto einsetzen) -->
+    <div class="about-photo">
+      <img src="images/Sonstiges/Lachen.jpg" alt="Portrait of Katharina Ackerl" onerror="this.remove()">
+    </div>
+  </section>
+
+  <!-- ===== SELECTED WORK ===== -->
+  <section class="work" id="work">
+    <h2>Selected Work</h2>
+    <div class="work-grid">
+
+      <a class="project project--cutout p-cosmo" href="cosmo.html">
+        <!-- BILD 3: Cosmo normal (freigestellt) und BILD 4: Cosmo winkt (erscheint beim Hovern) -->
+        <div class="project-img">
+          <img class="img-default" src="images/Cosmo/Roboter/Portal neuRobot_Full@3x.png" alt="Cosmo und die Weltallfreunde" onerror="this.remove()">
+          <img class="img-hover" src="images/Cosmo/Roboter/Robot_Winken@3x.png" alt="" onerror="this.remove()">
+        </div>
+        <svg viewBox="0 0 440 440" aria-hidden="true"><path id="arc-cosmo" d="M 84.2,355.8 A 192,192 0 1 1 355.8,355.8" fill="none"/><text><textPath href="#arc-cosmo" startOffset="50%" text-anchor="middle">Cosmo und die Weltallfreunde</textPath></text></svg>
+      </a>
+
+      <a class="project p-trevi" href="trevi.html">
+        <!-- BILD 5: Trevi -->
+        <div class="project-img">
+           <img class="trevi-card trevi-card--home" src="images/Trevi/Screen_Home.png" alt="Trevi Home Screen" onerror="this.remove()">
+           <img class="trevi-card trevi-card--challenges" src="images/Trevi/Screen_Reise.png" alt="Trevi Challenges Screen" onerror="this.remove()">
+        </div>
+        <svg viewBox="0 0 440 440" aria-hidden="true"><path id="arc-trevi" d="M 84.2,355.8 A 192,192 0 1 1 355.8,355.8" fill="none"/><text><textPath href="#arc-trevi" startOffset="50%" text-anchor="middle">Trevi</textPath></text></svg>
+      </a>
+
+      <a class="project p-fateway" href="fateway.html">
+        <!-- BILD 6: Fateway -->
+        <div class="project-img">
+          <img class="img-default" src="images/Fateway/FatewayHome.png" alt="Fateway" onerror="this.remove()">
+          <img class="img-hover" src="images/Fateway/Fateway_Video.mp4" alt="" onerror="this.remove()">
+        </div>
+        <svg viewBox="0 0 440 440" aria-hidden="true"><path id="arc-fateway" d="M 84.2,355.8 A 192,192 0 1 1 355.8,355.8" fill="none"/><text><textPath href="#arc-fateway" startOffset="50%" text-anchor="middle">Fateway</textPath></text></svg>
+      </a>
+
+      <a class="project p-cozy" href="3d.html">
+        <!-- BILD 7: 3D Modelling -->
+        <div class="project-img">
+          <img class="img-default" src="images/3d/cozy place day pic.png" alt="3D Modelling" onerror="this.remove()">
+          <img class="img-hover" src="images/3d/cozy place night pic.png" alt="" onerror="this.remove()">
+        </div>
+        <svg viewBox="0 0 440 440" aria-hidden="true"><path id="arc-cozy" d="M 84.2,355.8 A 192,192 0 1 1 355.8,355.8" fill="none"/><text><textPath href="#arc-cozy" startOffset="50%" text-anchor="middle">3D Modelling</textPath></text></svg>
+      </a>
+
+      <a class="project p-wizard" href="tinyWizard.html">
+        <!-- BILD 8: Tiny Wizard -->
+        <div class="project-img"><img src="images/Wizard/TinyWizard_SceneView.png" alt="Tiny Wizard" onerror="this.remove()"></div>
+        <svg viewBox="0 0 440 440" aria-hidden="true"><path id="arc-wizard" d="M 84.2,355.8 A 192,192 0 1 1 355.8,355.8" fill="none"/><text><textPath href="#arc-wizard" startOffset="50%" text-anchor="middle">Tiny Wizard</textPath></text></svg>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTACTS ===== -->
+  <footer class="contact" id="contact">
+    <h2>Contacts</h2>
+    <p><span class="label">Email:</span> <a href="mailto:kat.ackerl@gmail.com">kat.ackerl@gmail.com</a></p>
+<p><a class="label" href="cv/lebenslauf.pdf" target="_blank" rel="noopener">CV View</a> &nbsp;·&nbsp; <a class="label" href="cv/lebenslauf.pdf" download>CV Download</a></p>  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

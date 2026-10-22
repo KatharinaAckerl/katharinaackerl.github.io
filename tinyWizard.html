@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Wizard – Katharina Ackerl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
+
+  <!-- Nur für Tiny Wizard: alle Videofelder gehen über die volle Textbreite, nur die Höhe (--ar = Breite / Höhe) ist verschieden -->
+  <style>
+    .media {
+      width: 100%;
+      aspect-ratio: var(--ar, 1280 / 440);
+      background: var(--placeholder);
+    }
+    .media.has-video { background: none; }
+    .media .video-label { text-align: center; }
+
+    /* Abstand zwischen untereinander stehenden Feldern (Puzzle 1 / Puzzle 2) */
+    .row--photos { row-gap: calc(40 * var(--u)); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <header class="cs-header">
+    <p class="kicker">Project Case Study</p>
+    <h1>Tiny Wizard</h1>
+    <p class="tags">VR Game</p>
+  </header>
+
+  <main class="cs-main">
+
+    <!-- ===== ECKDATEN ===== -->
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Programming, Intro, Trailer, Special Effects</dd></div>
+      <div><dt>Tools</dt><dd>Unity</dd></div>
+      <div><dt>Type</dt><dd>University Project, 2nd Year</dd></div>
+    </dl>
+
+    <!-- ===== CHALLENGE ===== -->
+    <section class="block">
+      <h2>Challenge</h2>
+      <p>Tiny Wizard is a single-player VR game. As a shrunken wizard, the main goal is to use your powers to grow to normal size again.</p>
+      <div class="row row--1">
+        <!-- VIDEO 1: Szene des Spiels oder zusammengeschnittene Videos der Kernfunktion.
+             Statt Video ein Bild? Dann die <video>-Zeile ersetzen durch:
+             <img src="images/TinyWizard/Scene.png" alt="Scene from Tiny Wizard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+        <div class="video-slot media" style="--ar: 2257 / 1237">
+          <img  src="images/Wizard/TinyWizard_SceneView.png">
+          <span class="video-label">Screen of the scene or<br>videos of core functionality</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHALLENGE (Story) ===== -->
+    <section class="block">
+      <h2>Challenge</h2>
+      <p>In the role of a wizard, you accidentally shrink yourself. Now your goal is to brew the right potion to grow back to normal size. In the magic room, the wizard needs to collect different ingredients using the core functionality, Telekinesis, with your wand. To get to these ingredients, you have to solve different puzzles and bring all ingredients to the cauldron.</p>
+    </section>
+
+    <!-- ===== MAIN FEATURE ===== -->
+    <section class="block">
+      <h2>Main Feature - Telekinesis</h2>
+      <p>First of all, I started implementing the core feature, which is Telekinesis. It is needed throughout the whole game and should work pretty well. Adding a wand makes the whole game more fun and more logical.</p>
+      <div class="row row--1">
+        <!-- VIDEO 2: Clips der Telekinese -->
+        <div class="video-slot media" style="--ar: 1280 / 445">
+          <video controls playsinline preload="metadata" src="images/Wizard/Wizard_Telekineses.mp4"></video>
+          <span class="video-label">Video of Telekinesis clips</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PUZZLES ===== -->
+    <section class="block">
+      <h2>Puzzles</h2>
+      <p>Next I started working on 2 of 4 puzzles, while my teammate worked on the other 2 puzzles. Implementing, testing and fixing.</p>
+      <div class="row row--1 row--photos">
+        <!-- VIDEO 3: Puzzle 1 -->
+        <div class="video-slot media" style="--ar: 1280 / 400">
+          <video controls playsinline preload="metadata" src="images/Wizard/Wizard_Puzzle1.mp4"></video>
+          <span class="video-label">Puzzle 1</span>
+        </div>
+        <!-- VIDEO 4: Puzzle 2 -->
+        <div class="video-slot media" style="--ar: 1280 / 400">
+          <video controls playsinline preload="metadata" src="images/Wizard/Wizard_Puzzle2.mp4"></video>
+          <span class="video-label">Puzzle 2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INTRO ===== -->
+    <section class="block">
+      <h2>Intro</h2>
+      <p>Coming from the main menu, you immediately start with the intro sequence. It was essential here to add all important information and what this game is about. As a complete black screen was kind of boring, I wanted to add a shrinking scene with animations, getting a little sneak peek of the room.</p>
+      <div class="row row--1">
+        <!-- VIDEO 5: Intro-Sequenz -->
+        <div class="video-slot media" style="--ar: 1280 / 510">
+          <video controls playsinline preload="metadata" src="images/Wizard/Wizard_Intro.mp4"></video>
+          <span class="video-label">Intro sequence</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIDEO / TRAILER ===== -->
+    <section class="block">
+      <h2>Video</h2>
+      <p>After finishing the game, I cut a short video, like a trailer, to get a sneak peek of the game.</p>
+      <div class="row row--1">
+        <!-- VIDEO 6: Trailer -->
+        <div class="video-slot media" style="--ar: 1280 / 543">
+          <video controls playsinline preload="metadata" src="images/Wizard/Tiny Wizard.mp4"></video>
+          <span class="video-label">Video</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJEKT-NAVIGATION ===== -->
+    <nav class="block project-nav" aria-label="Projects">
+      <a class="button" href="3d.html">Previous Project</a>
+      <a class="button" href="index.html">Back to Home</a>
+      <a class="button" href="cosmo.html">Next Project</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="animations.js"></script>
+</body>
+</html>

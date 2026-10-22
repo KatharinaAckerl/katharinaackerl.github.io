@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmo und die Weltallfreunde – Katharina Ackerl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <header class="cs-header">
+    <p class="kicker">Project Case Study</p>
+    <h1>Cosmo und die Weltallfreunde - Auf Rätselreise durchs All</h1>
+    <p class="subtitle">(Cosmo and the Space Friends - A puzzle Journey through Space)</p>
+    <p class="tags">Character Design · 2D Animation · Educational Game</p>
+  </header>
+
+  <main class="cs-main">
+
+    <!-- ===== ECKDATEN ===== -->
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Character Design</dd></div>
+      <div><dt>Tools</dt><dd>Illustrator, Construct 3</dd></div>
+      <div><dt>Type</dt><dd>University Project, 2nd Year</dd></div>
+    </dl>
+
+    <!-- ===== CHALLENGE ===== -->
+    <section class="block">
+      <h2>Challenge</h2>
+      <p>Cosmo und die Weltallfreunde is an educational game for third-grade children. It combines school subjects with a fun space adventure, making learning more interactive and engaging.</p>
+            <!-- Lauf-Animation: beide Astronauten gehen von links nach rechts, die Bilder liegen in images/cosmo/anim/ -->
+      <div class="stage" role="img" aria-label="Animation: the two astronauts walk across the screen">
+        <div class="slot slot--walk" data-anim="walk-girl"></div>
+        <div class="slot slot--walk" data-anim="walk-boy"></div>
+      </div>
+    </section>
+
+    <!-- ===== WHAT IS COSMO (Text links, Logo rechts) ===== -->
+    <section class="block split">
+      <div class="split-text">
+        <h2>What is Cosmo und die Weltallfreunde</h2>
+        <p>Players take on the role of an astronaut who crashes on the planet Novira. To repair their spaceship and return home, they must collect missing parts.<br>Along the way, they meet friendly aliens and solve educational puzzles to help them.</p>
+      </div>
+      <div class="slot slot--logo"><img src="images/Cosmo_cropped/Logo.png" alt="Logo: Cosmo und die Weltallfreunde – Auf Rätselreise durchs All"></div>
+    </section>
+
+    <!-- ===== ALLE CHARAKTERE ===== -->
+    <section class="block">
+      <div class="row row--6" data-uniform>
+  <div class="slot slot--lineup" data-h="250" data-trim="37"><img src="images/Cosmo_cropped/Cosmo_walk/Astronaut_front/boy/boy_walk_front0001.png" alt="Astronaut (boy)"></div>
+  <div class="slot slot--lineup" data-h="250" data-trim="37"><img src="images/Cosmo_cropped/Cosmo_walk/Astronaut_front/girl/girl_walk_front0001.png" alt="Astronaut (girl)"></div>
+  <div class="slot slot--lineup" data-h="275"><img src="images/Cosmo_cropped/Roboter/Roboter.png" alt="Robot Cosmo"></div>
+  <div class="slot slot--lineup" data-h="265"><img src="images/Cosmo_cropped/Fisher/AlienFisher_BodyFull@3x.png" alt="Green alien"></div>
+  <div class="slot slot--lineup" data-h="305"><img src="images/Cosmo_cropped/Kristall/AlienEnergy_BodyFull@3x.png" alt="Mint alien"></div>
+  <div class="slot slot--lineup" data-h="295"><img src="images/Cosmo_cropped/Science/AlienScience_BodyFull@3x.png" alt="Yellow alien"></div>
+</div>
+      <p>My goal was to create friendly, child-focused characters using rounded shapes, cheerful expressions, and soft colors.<br>I also kept the animations simple so they would support the gameplay without distracting children from learning.</p>
+    </section>
+
+    <!-- ===== ASTRONAUT ===== -->
+    <section class="block">
+      <h2>Astronaut</h2>
+      <p>To help children connect with their character, we designed two astronauts: a boy and a girl. Players can choose which character they want to play at the beginning of the game.<br>Both characters follow the same friendly and colorful design style.</p>
+      <div class="row row--2" data-uniform>
+        <div class="slot slot--char"><img src="images/Cosmo_cropped/Cosmo_walk/Astronaut_front/boy/boy_walk_front0001.png" alt="Astronaut (girl)"></div>
+        <div class="slot slot--char"><img src="images/Cosmo_cropped/Cosmo_walk/Astronaut_front/girl/girl_walk_front0001.png" alt="Astronaut (boy)"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>Animation</h3>
+      <div class="row row--2" data-uniform>
+        <div class="slot slot--char" data-anim="astro-girl" role="img" aria-label="Animated astronaut (girl)"></div>
+        <div class="slot slot--char" data-anim="astro-boy" role="img" aria-label="Animated astronaut (boy)"></div>
+      </div>
+    </section>
+
+    <!-- ===== ALIENS ===== -->
+    <section class="block">
+      <h2>Aliens</h2>
+      <p>The aliens were designed to look friendly and approachable. I focused on their shapes, clothing, and colors to make sure they fit naturally into the planet's environment.<br>Their animations were kept simple to match the overall style of the game.</p>
+      <div class="row row--3" data-uniform>
+        <div class="slot slot--char"><img src="images/Cosmo_cropped/Fisher/AlienFisher_BodyFull@3x.png" alt="Green alien waving"></div>
+        <div class="slot slot--char"><img src="images/Cosmo_cropped/Science/AlienScience_BodyFull@3x.png" alt="Yellow alien"></div>
+        <div class="slot slot--char"><img src="images/Cosmo_cropped/Kristall/AlienEnergy_BodyFull@3x.png" alt="Mint alien waving"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>Animation of each Alien</h3>
+      <p>I created each body part separately to allow for more flexibility when animating the characters.<br>I then assembled the parts in Construct 3 and implemented the animations, allowing the characters to move and react in different ways.</p>
+      <div class="row row--3" data-uniform>
+        <div class="slot slot--char" data-anim="alien-green" role="img" aria-label="Animated green alien"></div>
+        <div class="slot slot--char" data-anim="alien-yellow" role="img" aria-label="Animated yellow alien"></div>
+        <div class="slot slot--char" data-anim="alien-mint" role="img" aria-label="Animated mint alien"></div>
+      </div>
+    </section>
+
+    <!-- ===== ROBOT COSMO (Text links, Bild rechts) ===== -->
+    <section class="block split">
+      <div class="split-text">
+        <h2>Robot Cosmo</h2>
+        <p>Cosmo is the player's helper throughout the game. I used the same colors and rounded shapes as the astronauts to create a consistent character design.</p>
+      </div>
+      <div class="slot slot--char"><img src="images/Cosmo_cropped/Roboter.png" alt="Robot Cosmo"></div>
+    </section>
+
+    <section class="block">
+      <h3>Lights</h3>
+      <p>His lights show how many attempts the player has left before restarting a puzzle. Cosmo also reacts differently when a player makes a mistake or solves a puzzle, giving children clear visual feedback.</p>
+      
+  <div class="robot-demo">
+
+    <div class="robot-demo-buttons">
+      <button type="button" id="robot-wrong">
+        Wrong Answer
+      </button>
+
+      <button type="button" id="robot-correct">
+        Correct Answer
+      </button>
+    </div>
+
+    <div class="robot-demo-figure">
+      <!-- Fertiger Roboter -->
+      <img id="robot-reaction" src="" alt="Robot Cosmo">
+
+      <!-- Lichtleiste darüber -->
+      <img id="robot-light" src="" alt="">
+    </div>
+
+    <button type="button" id="robot-reset" hidden>
+      Try again
+    </button>
+
+    </section>
+
+    <section class="block">
+      <h3>Animation</h3>
+      <div class="row row--1">
+        <div class="slot slot--char" data-anim="robot" role="img" aria-label="Animated Robot Cosmo"></div>
+      </div>
+    </section>
+
+    <!-- ===== VIDEO ===== -->
+    <section class="block">
+      <h2>Characters in Action</h2>
+      <div class="video-slot">
+        <video controls playsinline preload="metadata" src="images/Cosmo/Cosmo_Video.mp4"></video>
+        <span class="video-label">Short video Ausschnitte</span>
+      </div>
+    </section>
+
+    <!-- ===== POSTERS ===== -->
+    <section class="block">
+      <h2>Posters</h2>
+      <div class="stack" data-uniform role="img">
+        <div class="slot slot--poster-l"><img src="images/Cosmo_cropped/Landscape_Poster01.png" alt="Poster: rocket flying through space"></div>
+        <div class="slot slot--poster-l"><img src="images/Cosmo_cropped/Landscape_Poster03.png" alt="Poster: crashed spaceship on planet Novira"></div>
+        <div class="slot slot--poster-p"><img src="images/Cosmo_cropped/Poster02.png" alt="Poster: Cosmo und die Weltallfreunde with both astronauts and Robot Cosmo"></div>
+      </div>
+    </section>
+
+    <!-- ===== SPIEL ===== -->
+    <section class="block">
+      <h2><a class="game-link" href="https://sophiaspanring.itch.io/cosmo-und-die-weltallfreunde" target="_blank" rel="noopener">Play our Game!</a></h2>
+    </section>
+
+    <!-- ===== PROJEKT-NAVIGATION ===== -->
+    <nav class="block project-nav" aria-label="Projects">
+      <a class="button" href="tiny-wizard.html">Previous Project</a>
+      <a class="button" href="index.html">Back to Home</a>
+      <a class="button" href="trevi.html">Next Project</a>
+    </nav>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   DATEINAMEN: Ein Frame heißt  <name>_<Nummer>.png  (Nummer 2-stellig: _01, _02 …)
+   Beispiel: name 'AlienFisher_Body_Wave', Frame 3  ->  AlienFisher_Body_Wave_03.png
+   "path" ist der Ordner, in dem die Bilder liegen.
+   ============================================================ */
+
+// Hilfsfunktion für Figuren aus 4 Teilen: Body, Arm links, Arm rechts, Mund.
+// parts('AlienFisher', 'Wave', 4) erwartet diese Dateien im Ordner:
+//   AlienFisher_Body_Wave_01.png … _04.png    (Körper)
+//   AlienFisher_ArmL_Wave_01.png … _04.png    (Arm links)
+//   AlienFisher_ArmR_Wave_01.png … _04.png    (Arm rechts)
+//   AlienFisher_Mouth_Wave_01.png … _04.png   (Mund)
+// Heißen deine Teile anders, ändere hier die Namen in der Liste und die Reihenfolge der Formel.
+function parts(prefix, clip, frames) {
+  return [
+    { name: prefix + '_Body@3x' }
+  ];
+}
+
+// Augen: laufen immer durch. Frame 1 = offen (hält 4 Schritte), Frame 2 = zu (1 Schritt), Speed 2.
+// Erwartet z. B.  AlienFisher_Eyes_01.png (offen)  und  AlienFisher_Eyes_02.png (zu)
+function eyes(prefix) {
+  return [{ name: prefix + '-eyes', files: [ 'Auge/' + prefix + '_EyeOpen@3x.png',
+      'Auge/' + prefix + '_EyeClosed@3x.png'] , frames: 2, order: [1, 1, 1, 1, 2], fps: 2 }];
+}
+
+// Gehen über die Bühne: 4 Frames, Dateiname z. B. boy_walk_left0001.png … boy_walk_left0004.png
+function walk(folder, who, dir) {
+  return [{ name: who + '_walk_' + dir, frames: 4, pad: 4, sep: '' }];
+}
+
+function fisherIdle() {
+  return [
+    { name: 'Arme/Links/AlienFisher_ArmLinks@3x' },
+    { name: 'Arme/Rechts/AlienFisher_RightArm@3x' },
+    { name: 'AlienFisher_Body@3x' },
+    { name: 'Mund/AlienFisher_Grin@3x' }
+  ];
+}
+
+function EnergyIdle() {
+  return [
+    { name: 'ArmeLinks/AlienEnergy_leftArm@3x' },
+    { name: 'ArmeRechts/AlienEnergy_rightArm@3x' },
+    { name: 'AlienEnergy_Body@3x' },
+    { name: 'Mund/AlienKristall_MundGrinsen@3x' }
+  ];
+}
+
+function ScienceIdle() {
+  return [
+    {name: 'AlienScience_Body@3x'},
+    { name: 'Arme/Links/AlienScience_LeftArm@3x' },
+    { name: 'Arme/Rechts/AlienScience_RightArm@3x' },
+    { name: 'Mund/AlienScience_Grin@3x' }
+  ];
+}
+
+function RobotIdle() {
+  return [
+    { name: 'Arme/Links/Robot_LeftArm@3x' },
+    { name: 'Arme/Rechts/Robot_RightArm@3x' },
+    {name: 'Robot_Body@3x'},
+    { name: 'Mund/Robot_Grin@3x' },
+    {name: 'Lichter/Portal neuRoboter_lichter_5@3x' }
+  ];
+}
+
+window.ANIMATIONS = {
+
+  /* ---------- 1) Astronauten ganz oben (Bühne): gehen quer über die Seite ---------- */
+  // Der Junge geht 2 Durchgänge nach links, dann 2 nach rechts, dann wieder von vorn.
+  // Anzahl Durchgänge ändern: "passes".
+  'walk-boy': {
+    fps: 6,
+    clips: {
+      left:  { path: 'images/Cosmo_cropped/Cosmo_walk/Astronaut_left/boy/',    // <- Ordner mit boy_walk_left0001-0004.png
+               layers: walk('', 'boy', 'left'),
+               travel: { from: 1440, to: -280, duration: 6, rest: 400 }, passes: 2 },
+      
+    }
+  },
+  // Das Mädchen startet, wenn der Junge bei der Hälfte ist (delayFraction: 0.5)
+  'walk-girl': {
+    fps: 6,
+    clips: {
+      left:  { path: 'images/Cosmo_cropped/Cosmo_walk/Astronaut_left/girl/',   // <- girl_walk_left0001-0004.png
+               layers: walk('', 'girl', 'left'),
+               travel: { from: 1440, to: -280, duration: 6, delayFraction: 0.5, rest: 760 }, passes: 2 },
+    }
+  },
+
+  /* ---------- 2) Astronauten-Abschnitt: laufen auf der Stelle, Richtung wechselt ---------- */
+  // 4 Richtungen nacheinander, jede 3x wiederholt ("loops")
+  'astro-boy': {
+    fps: 6,
+    sequence: ['front', 'left', 'back', 'right'],
+    clips: {
+      front: { path: 'images/Cosmo/Astronaut_walk/Astronaut_front/boy/', layers: walk('', 'boy', 'front'), loops: 3 },  // boy_walk_front0001-0004.png
+      left:  { path: 'images/Cosmo/Astronaut_walk/Astronaut_left/boy/',  layers: walk('', 'boy', 'left'),  loops: 3 },  // boy_walk_left0001-0004.png
+      back:  { path: 'images/Cosmo/Astronaut_walk/Astronaut_back/boy/',  layers: walk('', 'boy', 'back'),  loops: 3 },  // boy_walk_back0001-0004.png
+      right: { path: 'images/Cosmo/Astronaut_walk/Astronaut_right/boy/', layers: walk('', 'boy', 'right'), loops: 3 }   // boy_walk_right0001-0004.png
+    }
+  },
+  'astro-girl': {
+    fps: 6,
+    sequence: ['front', 'left', 'back', 'right'],
+    clips: {
+      front: { path: 'images/Cosmo/Astronaut_walk/Astronaut_front/girl/', layers: walk('', 'girl', 'front'), loops: 3 },  // girl_walk_front0001-0004.png
+      left:  { path: 'images/Cosmo/Astronaut_walk/Astronaut_left/girl/',  layers: walk('', 'girl', 'left'),  loops: 3 },  // girl_walk_left0001-0004.png
+      back:  { path: 'images/Cosmo/Astronaut_walk/Astronaut_back/girl/',  layers: walk('', 'girl', 'back'),  loops: 3 },  // girl_walk_back0001-0004.png
+      right: { path: 'images/Cosmo/Astronaut_walk/Astronaut_right/girl/', layers: walk('', 'girl', 'right'), loops: 3 }   // girl_walk_right0001-0004.png
+    }
+  },
+
+  /* ---------- 3) Aliens: Wave -> Talk -> Special, dann von vorn ---------- */
+  // Die Zahl (4 / 4 / 8) ist die Anzahl Frames des jeweiligen Clips. "Special" darf bei jedem Alien anders sein.
+  // "loops: 2" = der Clip läuft 2x, bevor der nächste kommt.
+  'alien-green': {
+  path: 'images/Cosmo/Fisher/',
+  fps: 2,
+
+  always: eyes('AlienFisher'),
+
+  sequence: ['idle', 'wave', 'idle', 'talk', 'idle', 'special'],
+
+  clips: {
+    idle: {
+  layers: fisherIdle(),
+  duration: 2
+},
+   wave: {
+    duration: 4 / 2,
+  layers: [
+    
+
+    {
+      
+  name: 'fisher-left-wave',
+  files: [
+    'Arme/Links/Wave/AlienFisher_LeftArmWave001@3x.png',
+    'Arme/Links/Wave/AlienFisher_LeftWave002@3x.png'
+  ],
+  order: [1, 2, 1, 2],
+      pad: 3,
+      sep: '',
+      suffix: '@3x'
+    },
+
+    { name: 'Arme/Rechts/AlienFisher_RightArm@3x' },
+    { name: 'AlienFisher_Body@3x' },
+    { name: 'Mund/AlienFisher_Grin@3x' }
+  ]
+},
+
+     talk: {
+      duration: 8 / 2,
+      layers: [
+        ,
+
+        {
+
+  name: 'fisher-left-talk',
+  files: [
+    'Arme/Links/AlienFisher_ArmLinks@3x.png',
+    'Arme/Links/AlienFisher_LeftArmFragend@3x.png',
+    'Arme/Links/AlienFisher_ArmLinks@3x.png',
+    'Arme/Links/AlienFisher_LeftArmFragend@3x.png',
+    'Arme/Links/Wave/AlienFisher_LeftArmWave001@3x.png',
+    'Arme/Links/AlienFisher_LeftArmFragend@3x.png',
+    'Arme/Links/AlienFisher_ArmLinks@3x.png'
+  ],
+          frames: 7,
+          pad: 3,
+          sep: '',
+          suffix: '@3x'
+        },
+
+        {
+          
+  name: 'fisher-right-talk',
+  files: [
+    'Arme/Rechts/AlienFisher_RightArm@3x.png',
+    'Arme/Rechts/AlienFisher_RightArmFragend@3x.png',
+    'Arme/Rechts/AlienFisher_RightArm@3x.png',
+    'Arme/Rechts/Wave/AlienFisher_RightArmWave001@3x.png'
+  ],
+          frames: 4,
+          pad: 3,
+          sep: '',
+          suffix: '@3x'
+        },
+
+        { name: 'AlienFisher_Body@3x' },
+
+        {
+          name: 'fisher-mouth',
+          files: [
+            'Mund/AlienFisher_Grin@3x.png',
+            'Mund/AlienFisher_Laugh@3x.png',
+            'Mund/AlienFisher_Grin@3x.png',
+            'Mund/AlienFisher_O@3x.png',
+            'Mund/AlienFisher_Grin@3x.png'
+          ]
+        }
+      ]
+    },
+
+    special: {
+      duration: 8 / 2,
+      layers: [
+        
+        { name: 'Arme/Links/AlienFisher_ArmLinks@3x' },
+
+        {
+          name: 'fisher-sepcial',
+  files: [
+    'Arme/Rechts/Animation/AlienFisher_RightAnimation001@3x.png',
+    'Arme/Rechts/Animation/AlienFisher_RightAnimation002@3x.png',
+    'Arme/Rechts/Animation/AlienFisher_RightAnimation003@3x.png',
+    'Arme/Rechts/Animation/AlienFisher_RightFisher004@3x.png',
+    'Arme/Rechts/Animation/AlienFisher_RightFisher005@3x.png',
+    'Arme/Rechts/Animation/AlienFisher_RightFisher006@3x.png'
+  ],
+          frames: 6,
+          pad: 3,
+          sep: '',
+          suffix: '@3x'
+        },
+        { name: 'AlienFisher_Body@3x' },
+
+        { name: 'Mund/AlienFisher_Grin@3x' }
+      ]
+    }
+  }
+},
+
+
+ 'alien-mint': {
+  path: 'images/Cosmo/Kristall/',
+  fps: 2,
+
+  always: [{
+  name: 'energy-eyes',
+  files: [
+    'Augen/AlienKristall_AugenOffen@3x.png',
+    'Augen/AlienKristall_AugenGeschlossen@3x.png'
+  ],
+  order: [1, 1, 1, 1, 2],
+  fps: 2
+}],
+
+  sequence: ['idle', 'wave', 'idle', 'talk', 'idle', 'special'],
+
+  clips: {
+    idle: {
+      layers: EnergyIdle(),
+      duration: 2
+    },
+
+    wave: {
+      duration: 4 / 2,
+      layers: [
+        {
+          name: 'energy-right-wave',
+          files: [
+  'ArmeRechts/Wave/AlienEnergy_rightWave001@3x.png',
+  'ArmeRechts/Wave/AlienEnergy_rightWave002@3x.png'
+],
+order: [1, 2, 1, 2]
+        },
+
+        { name: 'ArmeLinks/AlienEnergy_leftArm@3x' },
+        { name: 'AlienEnergy_Body@3x' },
+        { name: 'Mund/AlienKristall_MundGrinsen@3x' }
+      ]
+    },
+
+    talk: {
+      duration: 8 / 2,
+      layers: [
+        {
+          name: 'energy-left-talk',
+          files: [
+            'ArmeLinks/AlienEnergy_leftArm@3x.png',
+            'ArmeLinks/AlienEnergy_leftFrage@3x.png',
+            'ArmeLinks/AlienEnergy_leftArm@3x.png',
+            'ArmeLinks/AlienEnergy_leftFrage@3x.png',
+            'ArmeLinks/AlienEnergy_leftWave@3x.png'
+          ]
+        },
+
+        {
+          name: 'energy-right-talk',
+          files: [
+            'ArmeRechts/AlienEnergy_rightArm@3x.png',
+            'ArmeRechts/AlienEnergy_rightFrage@3x.png',
+            'ArmeRechts/AlienEnergy_rightArm@3x.png'
+          ]
+        },
+
+        { name: 'AlienEnergy_Body@3x' },
+
+        {
+          name: 'energy-mouth',
+          files: [
+            'Mund/AlienKristall_MundGrinsen@3x.png',
+            'Mund/AlienKristall_MundLachen@3x.png',
+            'Mund/AlienKristall_MundGrinsen@3x.png',
+            'Mund/AlienKristall_MundO@3x.png',
+            'Mund/AlienKristall_MundGrinsen@3x.png'
+          ]
+        }
+      ]
+    },
+
+    special: {
+      duration: 8 / 2,
+      layers: [
+        {
+          name: 'energy-left-special',
+          files: [
+            'ArmeLinks/Animation/AlienEnergy_Cristal001@3x.png',
+            'ArmeLinks/Animation/AlienEnergy_Cristal002@3x.png',
+            'ArmeLinks/Animation/AlienEnergy_Animation003@3x.png',
+            'ArmeLinks/Animation/AlienEnergy_Animation003@3x.png',
+            'ArmeLinks/Animation/AlienEnergy_Animation003@3x.png',
+            'ArmeLinks/Animation/AlienEnergy_Animation003@3x.png',
+            'ArmeLinks/Animation/AlienEnergy_Cristal002@3x.png',
+            'ArmeLinks/Animation/AlienEnergy_Cristal001@3x.png'
+          ],
+
+          frames: 6,
+          pad: 3,
+          sep: '',
+          suffix: '@3x'
+        },
+
+        { name: 'ArmeRechts/AlienEnergy_rightArm@3x' },
+        { name: 'AlienEnergy_Body@3x' },
+        { name: 'Mund/AlienKristall_MundGrinsen@3x' }
+      ]
+    }
+  }
+},
+
+
+  'alien-yellow': {
+  path: 'images/Cosmo/Science/',
+  fps: 2,
+
+  always: [{
+    name: 'science-eyes',
+    files: [
+      'Augen/AlienScience_EyesOpen@3x.png',
+      'Augen/AlienScience_EyesClosed@3x.png'
+    ],
+    order: [1, 1, 1, 1, 2],
+    fps: 2
+  }],
+
+  sequence: ['idle', 'wave', 'idle', 'talk', 'idle', 'special'],
+
+  clips: {
+    idle: {
+      layers: ScienceIdle(),
+      duration: 2
+    },
+
+    wave: {
+      duration: 4 / 2,
+      layers: [
+        {
+          name: 'science-left-wave',
+          files: [
+            'Arme/Links/Wave/AlienScience_Wave001@3x.png',
+            'Arme/Links/Wave/AlienScience_Wave002@3x.png'
+          ],
+          order: [1, 2, 1, 2]
+        },
+        { name: 'Arme/Rechts/AlienScience_RightArm@3x' },
+        { name: 'AlienScience_Body@3x' },
+        { name: 'Mund/AlienScience_Grin@3x' }
+      ]
+    },
+
+    talk: {
+      duration: 8 / 2,
+      layers: [
+        {
+          name: 'science-left-talk',
+          files: [
+            'Arme/Links/AlienScience_LeftArm@3x.png',
+            'Arme/Links/AlienScience_LeftFragen@3x.png',
+            'Arme/Links/AlienScience_LeftArm@3x.png',
+            'Arme/Links/AlienScience_LeftFragen@3x.png',
+            'Arme/Links/Wave/AlienScience_Wave001@3x.png'
+          ]
+        },
+        {
+          name: 'science-right-talk',
+          files: [
+            'Arme/Rechts/AlienScience_RightArm@3x.png',
+            'Arme/Rechts/AlienScience_RightFragen@3x.png',
+            'Arme/Rechts/AlienScience_RightArm@3x.png'
+          ]
+        },
+        { name: 'AlienScience_Body@3x' },
+        {
+          name: 'science-mouth',
+          files: [
+            'Mund/AlienScience_Grin@3x.png',
+            'Mund/AlienScience_Laugh@3x.png',
+            'Mund/AlienScience_Grin@3x.png',
+            'Mund/AlienScience_O@3x.png',
+            'Mund/AlienScience_Grin@3x.png'
+          ]
+        }
+      ]
+    },
+
+   special: {
+      duration: 8 / 2,
+      layers: [
+        {
+          name: 'science-special',
+          files: [
+            'Arme/Rechts/Animation/AlienScience_Science001@3x.png',
+            'Arme/Rechts/Animation/AlienScience_Science002@3x.png',
+            'Arme/Rechts/Animation/AlienScience_Science003@3x.png',
+            'Arme/Rechts/Animation/AlienScience_Science004@3x.png',
+            'Arme/Rechts/Animation/AlienScience_Science003@3x.png',
+            'Arme/Rechts/Animation/AlienScience_Science004@3x.png',
+            'Arme/Rechts/Animation/AlienScience_Science002@3x.png',
+            'Arme/Rechts/Animation/AlienScience_Science001@3x.png',
+          ],
+
+          frames: 6,
+          pad: 3,
+          sep: '',
+          suffix: '@3x'
+        },
+
+        { name: 'Arme/Links/AlienScience_LeftArm@3x' },
+        { name: 'AlienScience_Body@3x' },
+        { name: 'Mund/AlienScience_Grin@3x' }
+      ]
+    }
+  }
+},
+
+  /* ---------- 4) Roboter: wie die Aliens ---------- */
+  'robot': {
+    path: 'images/Cosmo/Roboter/Roboter/', fps: 2,          // <- Ordner mit allen Roboter-Bildern
+    always: [{name:('robot-eyes'),
+    files: [
+      'Augen/Robot_EyesOpen@3x.png',
+      'Augen/Robot_EyesClosed@3x.png'
+    ],
+    order: [1, 1, 1, 1, 2],
+    fps: 2
+  }],     
+                                 // <- Robot_Eyes_01.png / _02.png
+   sequence: ['idle', 'wave', 'idle', 'talk', 'idle', 'special'],
+
+  clips: {
+    idle: {
+      layers: RobotIdle(),
+      duration: 2
+    },
+
+    wave: {
+      duration: 4 / 2,
+      layers: [
+        {
+          name: 'robot-right-wave',
+          files: [
+            'Arme/Rechts/Robot_RightArmUp@3x.png',
+            'Arme/Rechts/Wave/Robot_Wave002@3x (1).png',
+          ],
+          order: [1, 2, 1, 2]
+        },
+        { name: 'Arme/Links/Robot_LeftArm@3x' },
+        { name: 'Robot_Body@3x' },
+        { name: 'Mund/Robot_Grin@3x' },
+        {name: 'Lichter/Portal neuRoboter_lichter_5@3x' }
+      ]
+    },
+
+    talk: {
+      duration: 8 / 2,
+      layers: [
+        {
+          name: 'robot-left-talk',
+          files: [
+            'Arme/Links/Robot_LeftArm@3x.png',
+            'Arme/Links/Robot_LeftArmFrage@3x.png',
+            'Arme/Links/Robot_LeftArmUp@3x.png',
+            'Arme/Links/Robot_LeftArmFrage@3x.png',
+            'Arme/Links/Robot_LeftArmFrage@3x.png',
+            'Arme/Links/Robot_LeftArm@3x.png',
+            
+          ]
+        },
+        {
+          name: 'robot-right-talk',
+          files: [
+            'Arme/Rechts/Robot_RightArm@3x.png',
+            'Arme/Rechts/Robot_RightArmFrage@3x.png',
+            'Arme/Rechts/Robot_RightArm@3x.png',
+            'Arme/Rechts/Robot_RightArmUp@3x.png',
+            'Arme/Rechts/Robot_RightArmFrage@3x.png',
+            
+          ]
+        },
+        { name: 'Robot_Body@3x' },
+        {
+          name: 'robot-mouth',
+          files: [
+            'Mund/Robot_Grin@3x.png',
+            'Mund/Robot_Laugh@3x.png',
+            'Mund/Robot_Grin@3x.png',
+            'Mund/Robot_O@3x.png',
+          ]
+        },
+        {name: 'Lichter/Portal neuRoboter_lichter_5@3x' }
+      ]
+    },
+
+   special: {
+      duration: 8 / 2,
+      layers: [
+        {
+          name: 'robot-special',
+          files: [
+            'Arme/Links/Animation/Robot_Repaier001@3x (2).png',
+            'Arme/Links/Animation/Robot_Repaier002@3x (3).png',
+            'Arme/Links/Animation/Robot_Repaier003@3x (5).png',
+            'Arme/Links/Animation/Robot_Repaier004@3x (4).png',
+            'Arme/Links/Animation/Robot_Repaier003@3x (5).png',
+            'Arme/Links/Animation/Robot_Repaier004@3x (4).png',
+            'Arme/Links/Animation/Robot_Repaier002@3x (3).png',
+            'Arme/Links/Animation/Robot_Repaier001@3x (2).png',
+          ],
+
+          frames: 6,
+          pad: 3,
+          sep: '',
+          suffix: '@3x'
+        },
+
+        { name: 'Arme/Rechts/Robot_RightArm@3x' },
+        { name: 'Robot_Body@3x' },
+        { name: 'Mund/Robot_Grin@3x' },
+        {name: 'Lichter/Portal neuRoboter_lichter_5@3x' }
+      ]
+    }
+  }
+},
+
+
+ 
+};
+</script>
+<script src="animations.js"></script>
+
+<script>
+(function () {
+  /* ===== DATEIPFADE ANPASSEN ===== */
+
+ const ROBOT_FOLDER = "images/Cosmo/Roboter/Roboter/Rätsel/";
+const LIGHT_FOLDER = "images/Cosmo/Roboter/Roboter/Lichter/";
+
+  const robotImages = {
+    idle:     "Robot_Idle@3x.png",
+    checking: "Robot_Checking@3x.png",
+    wrong:    "Robot_Wrong@3x.png",
+    happy:    "Robot_Happy@3x.png",
+    failed:   "Robot_Failed@3x.png"
+  };
+
+  // Dateinamen der Lichtbilder 0 bis 5
+  function lightPath(number) {
+    return LIGHT_FOLDER +
+      "Portal neuRoboter_lichter_" + number + "@3x.png";
+  }
+
+  function robotPath(state) {
+    return ROBOT_FOLDER + robotImages[state];
+  }
+
+  /* ===== ELEMENTE ===== */
+
+  const robot = document.getElementById("robot-reaction");
+  const lights = document.getElementById("robot-light");
+  const status = document.getElementById("robot-status");
+  const wrongButton = document.getElementById("robot-wrong");
+  const correctButton = document.getElementById("robot-correct");
+  const resetButton = document.getElementById("robot-reset");
+
+  let attempts = 5;
+  let busy = false;
+
+  /* ===== BILDER VORLADEN ===== */
+
+  Object.keys(robotImages).forEach(function (state) {
+    const img = new Image();
+    img.src = robotPath(state);
+  });
+
+  for (let i = 0; i <= 5; i++) {
+    const img = new Image();
+    img.src = lightPath(i);
+  }
+
+  /* ===== HILFSFUNKTIONEN ===== */
+
+  function setRobot(state) {
+    robot.src = robotPath(state);
+  }
+
+  function setLights(number) {
+    lights.src = lightPath(number);
+  }
+
+  function setBusy(value) {
+    busy = value;
+    wrongButton.disabled = value || attempts === 0;
+    correctButton.disabled = value || attempts === 0;
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) {
+      setTimeout(resolve, ms);
+    });
+  }
+
+  function updateStatus() {
+    status.textContent =
+      attempts + (attempts === 1
+        ? " attempt remaining"
+        : " attempts remaining");
+  }
+
+  /* ===== FALSCHE ANTWORT ===== */
+
+  wrongButton.addEventListener("click", async function () {
+    if (busy || attempts === 0) return;
+
+    setBusy(true);
+
+    setRobot("checking");
+    status.textContent = "Checking answer...";
+    await wait(900);
+
+    setRobot("wrong");
+    attempts--;
+    setLights(attempts);
+    status.textContent = "Wrong answer!";
+    await wait(1200);
+
+    if (attempts === 0) {
+      setRobot("failed");
+      status.textContent = "No attempts remaining";
+      resetButton.hidden = false;
+    } else {
+      setRobot("idle");
+      updateStatus();
+    }
+
+    setBusy(false);
+  });
+
+  /* ===== RICHTIGE ANTWORT ===== */
+
+  correctButton.addEventListener("click", async function () {
+    if (busy || attempts === 0) return;
+
+    setBusy(true);
+
+    setRobot("checking");
+    status.textContent = "Checking answer...";
+    await wait(900);
+
+    setRobot("happy");
+
+// Bei richtiger Antwort ein Licht zurückbekommen
+attempts = Math.min(attempts + 1, 5);
+setLights(attempts);
+
+status.textContent = "Correct answer!";
+await wait(1400);
+
+    setRobot("idle");
+    updateStatus();
+
+    setBusy(false);
+  });
+
+  /* ===== NEUSTART ===== */
+
+  resetButton.addEventListener("click", function () {
+    if (busy) return;
+
+    attempts = 5;
+    setRobot("idle");
+    setLights(attempts);
+    updateStatus();
+
+    resetButton.hidden = true;
+    setBusy(false);
+  });
+
+  /* ===== STARTZUSTAND ===== */
+
+  setRobot("idle");
+  setLights(5);
+  updateStatus();
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trevi – Katharina Ackerl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
+
+  <!-- Nur für Trevi: Größen der Bildfelder (in Figma-Pixeln). Sonst gilt alles aus case-study.css -->
+  <style>
+    .slot--cover {
+  width: calc(960 * var(--u));
+  height: auto;
+
+  background: #D8C8B4 !important;
+  padding: calc(12 * var(--u));
+
+  box-shadow: 0 calc(5 * var(--u))
+              calc(8 * var(--u))
+              rgba(0, 0, 0, 0.3);
+}
+
+.slot--cover img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}       /* großes Titelbild bei "Challenge" */
+    .slot--screen { --sw: 250; --sh: 540; }            /* die 4 App-Screens */
+
+    .split--phone { grid-template-columns: minmax(0, 1fr) calc(450 * var(--u)); }
+    .split--phone > .video-slot { justify-self: center; }
+
+    .video-slot--phone {
+  width: calc(450 * var(--u));
+  aspect-ratio: 450 / 574;
+  background: var(--placeholder);
+  overflow: hidden;
+}
+
+.video-slot--phone video {
+  position: absolute;
+  width: 127.56%;
+  height: 78.4%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  object-fit: contain;
+}
+    .video-slot--phone.has-video { background: none; }
+
+    /* Figma-Prototyp zum Durchklicken */
+    .proto {
+      position: relative;
+      width: calc(400 * var(--u));
+      height: calc(820 * var(--u));
+      display: grid;
+      place-items: center;
+      background: var(--placeholder);
+      text-align: center;
+      font-weight: 700;
+      font-size: calc(32 * var(--u));
+      line-height: calc(40 * var(--u));
+    }
+    .proto iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .proto.has-proto { background: none; }
+    .proto.has-proto .proto-label { display: none; }
+
+    /* Beigefarbenen Hintergrund hinter dem Trevi-Banner erzwingen */
+.slot--cover,
+.slot--cover.has-art {
+  background: #D8C8B4;
+}
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <header class="cs-header">
+    <p class="kicker">Project Case Study</p>
+    <h1>Trevi</h1>
+    <p class="tags">UX/UI Design · Case Study</p>
+  </header>
+
+  <main class="cs-main">
+
+    <!-- ===== ECKDATEN ===== -->
+    <dl class="meta">
+      <div><dt>Role</dt><dd>UI/UX Design</dd></div>
+      <div><dt>Tools</dt><dd>Figma</dd></div>
+      <div><dt>Type</dt><dd>University Project, 2nd Year</dd></div>
+    </dl>
+
+    <!-- ===== CHALLENGE ===== -->
+    <section class="block">
+      <h2>Challenge</h2>
+      <p>Trevi is a travel app that helps users discover new destinations, plan their trips, complete challenges, and create personalized photo albums with AI.</p>
+      <div class="row row--1">
+        <!-- BILD 1: Titelbild (Collage der App-Screens mit "Trevi"-Schriftzug) -->
+        <div class="slot slot--cover"><img src="images/Trevi/Trevi_Banner.png" alt="Trevi – a mobile travel app that supports users in documenting their trips"></div>
+      </div>
+    </section>
+
+    <!-- ===== WHAT IS TREVI (Text links, Video rechts) ===== -->
+    <section class="block split split--phone">
+      <div class="split-text">
+        <h2>What is Trevi</h2>
+        <p>Trevi is a travel app that supports users throughout their journey, from finding inspiration to capturing memories.<br>During each trip, users can earn points by completing AI-generated or personal challenges. Collecting enough points unlocks hidden tips, such as special places, local cafés, shops, or interesting facts.<br>Users can also write diary entries and add their own photos. After each trip, AI helps create a personalized photo album that can be customized, downloaded, and shared.</p>
+      </div>
+      <!-- VIDEO 1: Bildschirmaufnahme "Video clicking through the app" -->
+      <div class="video-slot video-slot--phone">
+        <video autoplay muted loop playsinline preload="metadata" src="images/Trevi/Trevi_Video.mp4"></video>
+        <span class="video-label">Video clicking<br>through the app</span>
+      </div>
+    </section>
+
+    <!-- ===== SOME SCREENS ===== -->
+    <section class="block">
+      <h2>Some Screens</h2>
+      <p>My goal was to create a simple and clear interface. I chose a neutral color palette and consistent buttons that are easy to recognize.<br>Each screen focuses on the most important information to keep the app organized, intuitive, and easy to navigate.</p>
+      <div class="row row--4">
+        <!-- BILD 2-5: die vier Screens von links nach rechts -->
+        <div class="slot slot--screen"><img src="images/Trevi/Screen_Home.png"    alt="Trevi home screen"></div>
+        <div class="slot slot--screen"><img src="images/Trevi/Screen_Profil.png" alt="Trevi profile screen"></div>
+        <div class="slot slot--screen"><img src="images/Trevi/Screen_Reise.png"    alt="Trevi trip and challenges screen"></div>
+        <div class="slot slot--screen"><img src="images/Trevi/Screen_Tagebuch.png"   alt="Trevi diary entry screen"></div>
+      </div>
+    </section>
+
+    <!-- ===== TRY IT YOURSELF (Figma-Prototyp) ===== -->
+<section class="block">
+  <h2>Try it yourself!</h2>
+
+  <div class="row row--1">
+    <div class="proto has-proto" id="proto">
+      <iframe
+        src="https://embed.figma.com/proto/s2hL4KYdvu87olqyqGTnIy/Trevi_Figma_Prototype_final?node-id=58080-755&amp;viewport=-88%2C229%2C0.19&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=58080%3A169&amp;embed-host=share"
+        title="Trevi – Interactive App Prototype"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+    <!-- ===== PROJEKT-NAVIGATION ===== -->
+    <nav class="block project-nav" aria-label="Projects">
+      <a class="button" href="cosmo.html">Previous Project</a>
+      <a class="button" href="index.html">Back to Home</a>
+      <a class="button" href="fateway.html">Next Project</a>
+    </nav>
+
+  </main>
+</div>
+
+
+<script src="animations.js"></script>
+</body>
+</html>

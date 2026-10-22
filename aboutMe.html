@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me – Katharina Ackerl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
+
+  <!-- Nur für About Me: Größen der Bildfelder (in Figma-Pixeln). Sonst gilt alles aus case-study.css -->
+  <style>
+    html { scroll-behavior: smooth; }
+    .cs-main section[id] { scroll-margin-top: calc(40 * var(--u)); }
+
+    /* Menü oben: 3 gleich breite Spalten, Text mittig */
+    .subnav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: calc(28 * var(--u));
+      line-height: calc(34 * var(--u));
+      color: var(--h3);
+    }
+    .subnav a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+
+    /* ME: Foto links, Text rechts (Text steht mittig zum Foto) */
+    .about-me {
+      display: grid;
+      grid-template-columns: calc(360 * var(--u)) minmax(0, 1fr);
+      column-gap: calc(80 * var(--u));
+      align-items: center;
+    }
+    .slot--me { --sw: 260; --sh: 540; justify-self: center; }
+    .slot--me img { object-position: 50% 100%; }
+    .about-me h2 {
+      font-weight: 600;
+      font-size: calc(36 * var(--u));
+      line-height: calc(43 * var(--u));
+      color: #000;
+    }
+
+    /* Tools: Liste mittig, in Überschrift-Schrift */
+    .cs-main .tools { margin-top: var(--gap-text-media); text-align: center; }
+
+    /* Beyond Design: zwei Fotos nebeneinander, beide gleich groß und gefüllt */
+    .slot--beyond { --sw: 600; --sh: 340; }
+    .slot--beyond img { object-fit: cover; object-position: 50% 50%; }
+
+    /* Kontakt */
+    .contact-links a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+    .button--single { width: calc(400 * var(--u)); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <header class="cs-header">
+    <h1>About Me</h1>
+    <p class="tags">Katharina Ackerl</p>
+  </header>
+
+  <main class="cs-main">
+
+    <!-- ===== MENÜ ===== -->
+    <nav class="subnav" aria-label="Sections">
+      <a href="#me">ME</a>
+      <a href="#tools">Tools</a>
+      <a href="#beyond-design">Beyond Design</a>
+    </nav>
+
+    <!-- ===== ME (Foto links, Text rechts) ===== -->
+    <section class="block about-me" id="me">
+      <!-- BILD 1: Foto freigestellt (PNG mit transparentem Hintergrund) -->
+      <div class="slot slot--me"><img src="images/Sonstiges_cropped/Ich_gehen.png" alt="Katharina Ackerl"></div>
+      <div class="about-text">
+        <h2>Hi, I’m Katharina!</h2>
+        <p>I’m a Media Technology &amp; Design student, currently in my 3rd year in Hagenberg, Upper Austria.<br><br>During my studies, I’ve had the opportunity to explore many different areas of design and media — from character design and animation to 3D, UI/UX, video and interactive experiences.<br><br>I’m especially interested in creating playful, interactive experiences that combine visual design, storytelling, and technology.</p>
+      </div>
+    </section>
+
+    <!-- ===== TOOLS ===== -->
+    <section class="block" id="tools">
+      <h2>Tools</h2>
+      <p>Throughout my studies, I’ve worked with a variety of design tools. These are the ones I use most frequently:</p>
+      <h3 class="tools">Unity · Figma · Adobe Illustrator · Adobe InDesign ·<br>Blender · DaVinci Resolve</h3>
+    </section>
+
+    <!-- ===== BEYOND DESIGN ===== -->
+    <section class="block" id="beyond-design">
+      <h2>Beyond Design</h2>
+      <p>When I’m not working on university or personal projects, a big part of my time is dedicated to dancing. I’ve been dancing for many years and regularly perform with my group.<br><br>I also love traveling to new places, especially when I’m with my family or my friends.</p>
+      <div class="row row--2">
+        <!-- BILD 2: Tanzgruppe auf der Bühne -->
+        <div class="slot slot--beyond"><img src="images/Sonstiges/Dance.jpg" alt="My dance group on stage"></div>
+        <!-- BILD 3: Foto von mir -->
+        <div class="slot slot--beyond"><img src="images/Sonstiges/Lederjacke.jpg" alt="Katharina Ackerl"></div>
+      </div>
+    </section>
+
+    <!-- ===== KONTAKT ===== -->
+    <section class="block" id="contact">
+      <h2>Feel free to contact me</h2>
+<p class="contact-links">Email: <a href="mailto:kat.ackerl@gmail.com">kat.ackerl@gmail.com</a><br>CV: <a href="cv/lebenslauf.pdf" target="_blank" rel="noopener">View</a> · <a href="cv/lebenslauf.pdf" download>Download</a></p>    </section>
+
+    <!-- ===== ZURÜCK ===== -->
+    <nav class="block" aria-label="Back">
+      <a class="button button--single" href="index.html">Back to Home</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="animations.js"></script>
+</body>
+</html>

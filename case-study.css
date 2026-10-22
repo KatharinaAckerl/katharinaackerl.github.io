@@ -1,0 +1,450 @@
+/* ============================================================
+   Case-Study-Seiten (Desktop), gebaut auf einen 1440px breiten Figma-Frame.
+   Alle Maße sind Figma-Pixel und skalieren mit der Fensterbreite:
+   calc(40 * var(--u))  =  40px im Figma-Frame.
+   ============================================================ */
+:root {
+  --u: calc(100cqw / 1440);   /* 1 Figma-Pixel */
+
+  --accent: #D8C8B4;
+  --h1: #6E7C61;
+  --h2: #2F4A3A;
+  --h3: #536653;
+  --placeholder: #E6E6E6;
+
+  /* ---- Abstände: gelten überall gleich, hier zentral ändern ---- */
+  --margin:         calc(80 * var(--u));    /* Rand links/rechts */
+  --gap-block:      calc(120 * var(--u));   /* zwischen zwei Abschnitten */
+  --gap-head-text:  calc(24 * var(--u));    /* Überschrift -> Absatz */
+  --gap-head-media: calc(48 * var(--u));    /* Überschrift -> Bilder (ohne Absatz dazwischen) */
+  --gap-text-media: calc(56 * var(--u));    /* Absatz <-> Bilder */
+  --gap-item:       calc(80 * var(--u));    /* zwischen gestapelten Bildern (Poster) */
+  --gap-caption:    calc(24 * var(--u));    /* Bild -> Bildunterschrift */
+}
+
+/* Poster enger zusammenrücken */
+.stack {
+  row-gap: 0;
+}
+
+.stack .slot + .slot {
+  margin-top: calc(-150 * var(--u));
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; background: #fff; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: #000;
+}
+
+.page {
+  container-type: inline-size;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--h3); outline-offset: 4px; }
+
+/* ================= TYPOGRAFIE ================= */
+h2 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: calc(40 * var(--u));
+  line-height: calc(48 * var(--u));
+  color: var(--h2);
+}
+h3 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: calc(36 * var(--u));
+  line-height: calc(43 * var(--u));
+  color: var(--h3);
+}
+.cs-main p {
+  font-weight: 500;
+  font-size: calc(24 * var(--u));
+  line-height: calc(33 * var(--u));
+  text-align: justify;
+}
+
+/* ================= HEADER ================= */
+.cs-header {
+  height: calc(292 * var(--u));
+  padding: 0 var(--margin);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  background: var(--accent);
+  box-shadow: 0 calc(6 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.22);
+  font-family: 'Manrope', sans-serif;
+}
+.cs-header .kicker,
+.cs-header .tags {
+  font-weight: 600;
+  font-size: calc(36 * var(--u));
+  line-height: calc(43 * var(--u));
+  color: var(--h2);
+}
+.cs-header h1 {
+  font-weight: 700;
+  font-size: calc(40 * var(--u));
+  line-height: calc(48 * var(--u));
+  color: var(--h1);
+}
+.cs-header .subtitle {
+  font-weight: 600;
+  font-size: calc(32 * var(--u));
+  line-height: calc(40 * var(--u));
+  color: var(--h1);
+}
+
+/* ================= INHALT ================= */
+.cs-main {
+  padding: var(--gap-text-media) var(--margin) var(--gap-block);
+}
+.cs-main > * + * { margin-top: var(--gap-block); }   /* jeder Abschnitt: gleicher Abstand nach oben */
+
+/* Eckdaten: Role / Tools / Type */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(60 * var(--u));
+}
+.meta dt {
+  font-weight: 600;
+  font-size: calc(20 * var(--u));
+  line-height: calc(24 * var(--u));
+}
+.meta dd {
+  margin-top: calc(8 * var(--u));
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: calc(36 * var(--u));
+  line-height: calc(50 * var(--u));
+  color: var(--h3);
+}
+
+/* Abstände innerhalb eines Abschnitts (immer dieselben Werte) */
+h2 + p, h3 + p                                  { margin-top: var(--gap-head-text); }
+h2 + .row, h3 + .row, h2 + .stack, h2 + .video-slot, h2 + .stage { margin-top: var(--gap-head-media); }
+p + .row, .row + p, p + .stage                 { margin-top: var(--gap-text-media); }
+
+/* ---- Bildreihen: jedes Bild mittig in seiner Spalte ---- */
+.row { display: grid; justify-items: center; align-items: end; }
+.row--1 { grid-template-columns: minmax(0, 1fr); }
+.row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.row--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.row--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.stack { display: grid; justify-items: center; row-gap: var(--gap-item); }
+
+.fig { display: flex; flex-direction: column; align-items: center; }
+.fig figcaption {
+  margin-top: var(--gap-caption);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: calc(36 * var(--u));
+  line-height: calc(43 * var(--u));
+  color: var(--h2);
+}
+
+/* ---- Text links, Bild/Logo rechts ---- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(515 * var(--u));
+  column-gap: calc(80 * var(--u));
+  align-items: center;
+}
+.split > .slot { justify-self: center; }
+
+/* ================= BILD-SLOTS (feste Größen = gleichmäßige Abstände) ================= */
+.slot {
+  position: relative;
+  width: calc(var(--sw) * var(--u));
+  height: calc(var(--sh) * var(--u));
+  background: var(--placeholder);
+}
+.slot.has-art { background: none; }
+
+/* solange kein Bild da ist: erwarteten Dateinamen anzeigen */
+.slot::after {
+  content: attr(data-file);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  word-break: break-all;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #8f8f8f;
+  pointer-events: none;
+}
+.slot.has-art::after { display: none; }
+
+.slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;          /* Bild wird nie beschnitten */
+  object-position: 50% 100%;    /* Figuren stehen auf derselben Bodenlinie */
+}
+
+/* Gruppen mit gleichem Maßstab ([data-uniform], von animations.js gesetzt):
+   Bilder behalten ihre Größe zueinander und stehen unten auf einer Linie */
+.uniform-ready .slot img {
+  inset: auto;
+  left: 50%;
+  bottom: 0;
+  max-width: none;
+  object-fit: fill;
+  transform: translateX(-50%);
+}
+
+/* Größen in Figma-Pixeln */
+.slot--walk     { --sw: 280; --sh: 320; }
+.slot--lineup   { --sw: 200; --sh: 320; }
+.slot--char     { --sw: 360; --sh: 400; }
+.slot--logo     { --sw: 515; --sh: 351; }
+.slot--poster-l { --sw: 894; --sh: 604; }
+.slot--poster-p { --sw: 550; --sh: 929; }
+.slot--logo img, .slot--poster-l img, .slot--poster-p img { object-position: 50% 50%; }
+
+/* ================= LAUF-BÜHNE (Figuren gehen über die ganze Seitenbreite) ================= */
+.stage {
+  position: relative;
+  height: calc(320 * var(--u));
+  margin-left: calc(-1 * var(--margin));     /* volle Seitenbreite */
+  margin-right: calc(-1 * var(--margin));
+  overflow: hidden;
+}
+.stage .slot { position: absolute; left: 0; bottom: 0; will-change: transform; }
+
+/* ================= EBENEN-ANIMATION ================= */
+.slot .clip { position: absolute; inset: 0; visibility: hidden; }
+.slot .clip.on { visibility: visible; }
+.slot .layer { position: absolute; inset: 0; }
+.slot .layer img { visibility: hidden; }
+.slot .layer img.on { visibility: visible; }
+
+/* ================= VIDEO ================= */
+.video-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 555;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.video-slot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.video-label {
+  font-weight: 700;
+  font-size: calc(32 * var(--u));
+  line-height: calc(40 * var(--u));
+}
+.video-slot.has-video .video-label { display: none; }
+
+/* ================= LINK / BUTTONS ================= */
+.game-link:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+
+.project-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(60 * var(--u));
+}
+.button {
+  height: calc(80 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: calc(32 * var(--u));
+  box-shadow: 0 calc(5 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+.button:hover { transform: translateY(calc(-3 * var(--u))); }
+
+/* Immer nur den aktuellen Animations-Clip anzeigen */
+.slot .clip {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+/* Aktueller Clip und dauerhaft sichtbare Ebenen */
+.slot .clip.on {
+  display: block;
+}
+
+/* Alle Ebenen innerhalb des Clips übereinanderlegen */
+.slot .clip .layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* ===== STATISCHE ALIENS ===== */
+
+.row--3[data-uniform] .slot--char img {
+  transform-origin: center bottom;
+}
+
+/* Yellow im statischen Bild etwas größer */
+.row--3[data-uniform] .slot--char:nth-child(2) img {
+  scale: 1.1;
+}
+
+
+/* ===== ANIMIERTE ALIENS ===== */
+
+/* Alle Animationen mittig ausrichten und skalieren */
+.slot[data-anim="alien-green"] .clip,
+.slot[data-anim="alien-mint"] .clip,
+.slot[data-anim="robot"] .clip,
+.slot[data-anim="alien-yellow"] .clip {
+  left: 50%;
+  right: auto;
+  width: 100%;
+  transform: translateX(-50%) scale(1.40);
+  transform-origin: center bottom;
+  translate: 0 calc(100 * var(--u));
+}
+
+/* Yellow etwas tiefer setzen */
+.slot[data-anim="alien-yellow"] .clip {
+  translate: 0 calc(140 * var(--u));
+  justify-self: center;
+}
+
+
+/* Astronauten: alle Richtungen ohne Verzerrung */
+.row--2 .slot[data-anim^="astro-"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Nur Seitenansichten etwas größer */
+.row--2 .slot[data-anim^="astro-"] .clip[data-clip="left"],
+.row--2 .slot[data-anim^="astro-"] .clip[data-clip="right"] {
+  transform: scale(1.15);
+}
+
+/* Beide Astronauten-Animationen insgesamt größer */
+.row--2 .slot[data-anim="astro-girl"],
+.row--2 .slot[data-anim="astro-boy"] {
+  scale: 1.25;
+  transform-origin: center bottom;
+}
+
+
+/* ===== INTERAKTIVE ROBOTER-LICHTER ===== */
+
+.robot-demo {
+  margin-top: var(--gap-text-media);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.robot-demo-buttons {
+  display: flex;
+  justify-content: center;
+  gap: calc(50 * var(--u));
+}
+
+.robot-demo-buttons button,
+#robot-reset {
+  width: calc(320 * var(--u));
+  height: calc(80 * var(--u));
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: var(--accent);
+  color: #000;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: calc(32 * var(--u));
+  font-weight: 600;
+
+  box-shadow:
+    0 calc(5 * var(--u))
+    calc(8 * var(--u))
+    rgba(0, 0, 0, 0.3);
+
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.robot-demo-buttons button:hover,
+#robot-reset:hover {
+  transform: translateY(calc(-3 * var(--u)));
+}
+
+.robot-demo-buttons button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.robot-demo-figure {
+  position: relative;
+  width: calc(500 * var(--u));
+  height: calc(560 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+
+/* Beide PNGs liegen exakt übereinander */
+.robot-demo-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+#robot-reaction {
+  z-index: 1;
+}
+
+#robot-light {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Feedback unter dem Roboter */
+.cs-main #robot-status {
+  margin-top: calc(16 * var(--u));
+  font-size: calc(20 * var(--u));
+  text-align: center;
+}
+
+#robot-reset {
+  margin-top: calc(24 * var(--u));
+}
+
+/* hidden muss auch bei flex-Layouts funktionieren */
+#robot-reset[hidden] {
+  display: none;
+}
