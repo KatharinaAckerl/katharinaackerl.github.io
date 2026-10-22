@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="responsive.css">
 
   <!-- Nur für Tiny Wizard: alle Videofelder gehen über die volle Textbreite, nur die Höhe (--ar = Breite / Höhe) ist verschieden -->
   <style>
@@ -21,16 +22,6 @@
 
     /* Abstand zwischen untereinander stehenden Feldern (Puzzle 1 / Puzzle 2) */
     .row--photos { row-gap: calc(40 * var(--u)); }
-
-    /* Tiny Wizard – Bild vollständig anzeigen */
-
-.row .wizard-scene {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-}
   </style>
 </head>
 <body>
@@ -57,12 +48,13 @@
       <h2>Challenge</h2>
       <p>Tiny Wizard is a single-player VR game. As a shrunken wizard, the main goal is to use your powers to grow to normal size again.</p>
       <div class="row row--1">
-  <img
-    class="wizard-scene"
-    src="images/Wizard/TinyWizard_SceneView.png"
-    alt="Tiny Wizard Scene"
-  >
-</div>
+        <!-- VIDEO 1: Szene des Spiels oder zusammengeschnittene Videos der Kernfunktion.
+             Statt Video ein Bild? Dann die <video>-Zeile ersetzen durch:
+             <img src="images/TinyWizard/Scene.png" alt="Scene from Tiny Wizard" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+        <div class="video-slot media" style="--ar: 2257 / 1237">
+          <img  src="images/Wizard/TinyWizard_SceneView.png">
+          <span class="video-label">Screen of the scene</span>
+        </div>
       </div>
     </section>
 
