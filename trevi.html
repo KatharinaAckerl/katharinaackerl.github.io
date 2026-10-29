@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case-study.css">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Nur für Trevi: Größen der Bildfelder (in Figma-Pixeln). Sonst gilt alles aus case-study.css -->
   <style>
@@ -82,6 +83,15 @@
 
   <!-- ===== HEADER ===== -->
   <header class="cs-header">
+        <svg class="paper-layer" aria-hidden="true">
+      <filter id="paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="5" seed="7" result="n"/>
+        <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="4" diffuseConstant="1.05">
+          <feDistantLight azimuth="235" elevation="55"/>
+        </feDiffuseLighting>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paper)"/>
+    </svg>
     <p class="kicker">Project Case Study</p>
     <h1>Trevi</h1>
     <p class="tags">UX/UI Design · Case Study</p>

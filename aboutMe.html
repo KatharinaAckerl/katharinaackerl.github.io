@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case-study.css">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Nur für About Me: Größen der Bildfelder (in Figma-Pixeln). Sonst gilt alles aus case-study.css -->
   <style>
@@ -40,7 +41,7 @@
       font-weight: 600;
       font-size: calc(36 * var(--u));
       line-height: calc(43 * var(--u));
-      color: #000;
+      color: var(--h2);
     }
 
     /* Tools: Liste mittig, in Überschrift-Schrift */
@@ -51,8 +52,78 @@
     .slot--beyond img { object-fit: cover; object-position: 50% 50%; }
 
     /* Kontakt */
-    .contact-links a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
-    .button--single { width: calc(400 * var(--u)); }
+    /* ===== EMAIL & CV LINKS ===== */
+
+.contact-links a {
+  color: #621E14;
+  font-weight: 700;
+  text-decoration: none;
+
+  background-image: linear-gradient(#621E14, #621E14);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 2px;
+
+  transition:
+    background-size 0.3s ease,
+    color 0.3s ease;
+}
+
+.contact-links a:hover {
+  background-size: 100% 2px;
+}
+
+.contact-links a:focus-visible {
+  outline: 2px solid #621E14;
+  outline-offset: 4px;
+}
+    /* ===== BACK TO HOME BUTTON ===== */
+
+.button--single {
+  width: calc(400 * var(--u));
+  font-family: 'Manrope', sans-serif;
+  font-size: calc(28 * var(--u));
+  font-weight: 600;
+  color: #621E14;
+
+  border-radius: calc(8 * var(--u));
+
+  background-image: linear-gradient(#621E14, #621E14);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+
+  transition:
+    background-size 0.4s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Animierter Pfeil */
+.button--single::after {
+  content: "↗";
+  margin-left: calc(12 * var(--u));
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* Hover */
+.button--single:hover {
+  background-size: 100% 100%;
+  color: white;
+
+  transform: translateY(calc(-5 * var(--u)));
+
+  box-shadow:
+    0 calc(10 * var(--u))
+    calc(18 * var(--u))
+    rgba(0, 0, 0, 0.2);
+}
+
+.button--single:hover::after {
+  transform: translate(3px, -3px);
+}
   </style>
 </head>
 <body>
@@ -60,6 +131,15 @@
 
   <!-- ===== HEADER ===== -->
   <header class="cs-header">
+        <svg class="paper-layer" aria-hidden="true">
+      <filter id="paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="5" seed="7" result="n"/>
+        <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="4" diffuseConstant="1.05">
+          <feDistantLight azimuth="235" elevation="55"/>
+        </feDiffuseLighting>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paper)"/>
+    </svg>
     <h1>About Me</h1>
     <p class="tags">Katharina Ackerl</p>
   </header>
@@ -96,17 +176,40 @@
       <p>When I’m not working on university or personal projects, a big part of my time is dedicated to dancing. I’ve been dancing for many years and regularly perform with my group.<br><br>I also love traveling to new places, especially when I’m with my family or my friends.</p>
       <div class="row row--2">
         <!-- BILD 2: Tanzgruppe auf der Bühne -->
-        <div class="slot slot--beyond"><img src="images/Sonstiges/Dance.jpg" alt="My dance group on stage"></div>
+        <div class="slot slot--beyond"><img src="images/Sonstiges/Mathilda1.jpg" alt="My dance group on stage"></div>
         <!-- BILD 3: Foto von mir -->
-        <div class="slot slot--beyond"><img src="images/Sonstiges/Lederjacke.jpg" alt="Katharina Ackerl"></div>
+        <div class="slot slot--beyond"><img src="images/Sonstiges/Travel.jpg" alt="Katharina Ackerl"></div>
       </div>
     </section>
 
     <!-- ===== KONTAKT ===== -->
-    <section class="block" id="contact">
-      <h2>Feel free to contact me</h2>
-<p class="contact-links">Email: <a href="mailto:kat.ackerl@gmail.com">kat.ackerl@gmail.com</a><br>CV: <a href="cv/CV_KatharinaAckerl.pdf" target="_blank" rel="noopener">View</a> · <a href="cv/CV_KatharinaAckerl.pdf" download>Download</a></p>    </section>
+<section class="block" id="contact">
 
+  <h2>Feel free to contact me</h2>
+
+  <p class="contact-links">
+    Email:
+    <a href="mailto:kat.ackerl@gmail.com">
+      kat.ackerl@gmail.com
+    </a>
+
+    <br>
+
+    CV:
+    <a href="cv/CV_KatharinaAckerl.pdf"
+       target="_blank"
+       rel="noopener noreferrer">
+      View
+    </a>
+
+    ·
+
+    <a href="cv/CV_KatharinaAckerl.pdf" download>
+      Download
+    </a>
+  </p>
+
+</section>
     <!-- ===== ZURÜCK ===== -->
     <nav class="block" aria-label="Back">
       <a class="button button--single" href="index.html">Back to Home</a>

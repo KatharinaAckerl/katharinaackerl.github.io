@@ -17,8 +17,11 @@
 
   /* ---------- 1) Schatten unter der Leiste, sobald der Hero weggescrollt ist ---------- */
   function updateHeader() {
-    header.classList.toggle('is-solid', window.scrollY > (HERO_H - NAV_H) * unit());
-  }
+  var hero = document.querySelector('.hero');
+  var heroBottom = hero.getBoundingClientRect().bottom;
+  var headerHeight = header.getBoundingClientRect().height;
+
+    header.classList.toggle('is-solid', window.scrollY > 24);}
 
   /* ---------- 2) Pille ---------- */
   var active = null, lastRect = null, lock = false, lockTimer = null;
@@ -103,4 +106,20 @@
   moveTo(spyKey(), false);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);  // nach dem Laden der Schriften neu messen
   window.addEventListener('load', layout);
+})();
+
+// =====================================================================
+// Hero-Schrift: Höhe der Großbuchstaben passt exakt zur Vorlage (unabhängig von der Schrift-Metrik)
+// =====================================================================
+(function () {
+  function fitHero() {
+    var ctx = document.createElement('canvas').getContext('2d');
+    document.querySelectorAll('.hero-art text[data-cap]').forEach(function (t) {
+      ctx.font = '100px Anton';
+      var asc = ctx.measureText(t.textContent).actualBoundingBoxAscent;
+      if (asc) t.setAttribute('font-size', (t.getAttribute('data-cap') * 100 / asc).toFixed(1));
+    });
+  }
+  if (document.fonts && document.fonts.load) document.fonts.load('100px Anton').then(fitHero);
+  window.addEventListener('load', fitHero);
 })();

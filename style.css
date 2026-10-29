@@ -7,10 +7,11 @@
   --u: calc(100cqw / 1440);   /* 1 Figma-Pixel */
 
   --accent: #D8C8B4;
-  --h1: #6E7C61;
-  --h2: #2F4A3A;
-  --h3: #536653;
+  --h1: #6C140E;
+  --h2: #7B1612;
+  --h3: #51100C;
   --placeholder: #E6E6E6;
+    --red: #621E14;            /* Rot im Hero (Navigation, Schrift, Linie) */
 
   /* ---- Abstände: gelten überall gleich, hier zentral ändern ---- */
   --margin:         calc(80 * var(--u));    /* Rand links/rechts */
@@ -43,8 +44,8 @@ h1, h2, h3, p { margin: 0; }
 }
 
 h2 {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 700;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
   font-size: calc(40 * var(--u));
   line-height: calc(48 * var(--u));
   color: var(--h2);
@@ -81,7 +82,7 @@ h2 {
   font-size: calc(32 * var(--u));
   line-height: calc(40 * var(--u));
   white-space: nowrap;
-  color: var(--h1);
+  color: var(--red);
 }
 .nav a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
@@ -103,57 +104,37 @@ h2 {
   background: var(--accent);
   overflow: hidden;
 }
-.hero h1 { position: absolute; inset: 0; font-family: 'Manrope', sans-serif; color: var(--h1); }
+/* Überschrift nur für Suchmaschinen/Screenreader, sichtbar ist die Schrift im SVG */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.hero-portfolio {
-  position: absolute;
-  left: 0; right: 0;
-  top: calc(254 * var(--u));
-  text-align: center;
-  font-weight: 700;
-  font-size: calc(232 * var(--u));
-  line-height: 1;
-  text-transform: uppercase;
-}
+/* PORTFOLIO + Name sind SVG-Text auf einer 1440 x 927 großen Fläche (skaliert mit der Seite) */
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-art text { font-family: 'Anton', Impact, sans-serif; fill: var(--red); }
+.hero-art line { stroke: var(--red); stroke-width: 3; }
 
-/* Vorname links, Nachname rechts, dazwischen steht das Foto */
-.hero-name {
-  position: absolute;
-  left: 0; right: 0;
-  top: calc(502 * var(--u));
-  display: grid;
-  grid-template-columns: 1fr calc(285 * var(--u)) 1fr;
-  font-weight: 600;
-  font-size: calc(96 * var(--u));
-  line-height: 1;
-}
-.hero-name span:first-child { text-align: right; }
-.hero-name span:last-child  { grid-column: 3; text-align: left; }
-
-/* Foto (freigestellt) steht unten mittig und liegt vor dem Text */
+/* Foto (freigestellt) steht unten und liegt vor dem Text */
 .hero-photo {
   position: absolute;
   z-index: 2;
-  left: 50%;
+  left: calc(696 * var(--u));
   bottom: 0;
-  height: calc(766 * var(--u));
+  height: calc(764 * var(--u));
   width: auto;
   transform: translateX(-50%);
 }
 
 .hero-tag {
   position: absolute;
-  bottom: calc(32 * var(--u));
-  width: calc(400 * var(--u));
-  text-align: center;
+  top: calc(868 * var(--u));
+  white-space: nowrap;
   font-family: 'Manrope', sans-serif;
   font-weight: 600;
-  font-size: calc(32 * var(--u));
-  line-height: calc(40 * var(--u));
-  color: var(--h2);
+  font-size: calc(20 * var(--u));
+  line-height: calc(24 * var(--u));
+  color: var(--red);
 }
-.hero-tag--left  { left: calc(60 * var(--u)); }
-.hero-tag--right { right: calc(30 * var(--u)); }
+.hero .hero-tag--left  { left: calc(111 * var(--hu)) !important;  right: auto !important; width: auto !important; text-align: left !important; }
+.hero .hero-tag--right { right: calc(116 * var(--hu)) !important; left: auto !important;  width: auto !important; text-align: right !important; }
 
 /* ================= ABOUT ================= */
 .about {
@@ -262,8 +243,6 @@ h2 {
   height: calc(409 * var(--u));
   padding: calc(84 * var(--u)) 0 0 var(--margin);
   background: var(--accent);
-  border-top: calc(5 * var(--u)) solid rgba(0, 0, 0, 0.12);
-  border-bottom: calc(5 * var(--u)) solid rgba(0, 0, 0, 0.12);
 }
 .contact h2 { margin-bottom: calc(64 * var(--u)); }
 .contact p { font-size: calc(32 * var(--u)); line-height: calc(50 * var(--u)); }
@@ -418,3 +397,115 @@ h2 {
 .p-wizard:hover .project-img::after {
   opacity: 1;
 }
+
+/* ===== BUTTON HOVER – STARTSEITE ===== */
+
+.button {
+  position: relative;
+  border-radius: calc(8 * var(--u));
+
+  background-image: linear-gradient(#621E14, #621E14);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+
+  transition:
+    background-size 0.4s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.button::after {
+  content: "↗";
+  margin-left: calc(18 * var(--u));
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.button:hover {
+  background-size: 100% 100%;
+  color: white;
+  transform: translateY(calc(-5 * var(--u)));
+
+  box-shadow: 0 calc(10 * var(--u))
+              calc(18 * var(--u))
+              rgba(0, 0, 0, 0.2);
+}
+
+.button:hover::after {
+  transform: translate(3px, -3px);
+}
+
+
+/* ===== EMAIL HOVER ===== */
+
+.contact a[href^="mailto:"] {
+  transition: color 0.3s ease;
+}
+
+.contact a[href^="mailto:"]:hover {
+  color: #621E14;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* BUTTON-SCHRIFT – STARTSEITE */
+
+.button {
+  font-family: 'Manrope', sans-serif;
+  font-size: calc(30 * var(--u));
+  font-weight: 600;
+  color: #621E14;
+}
+
+.button:hover {
+  color: white;
+}
+/* ===== HERO – FÜLLT IMMER DEN BILDSCHIRM ===== */
+.hero {
+    height: min(100svh, calc(813 * var(--u)));   /* nie höher als das Rechteck der Vorlage */
+  /* --hu = Skalierung der Bühne: richtet sich nach Breite UND Höhe, es passt immer alles drauf */
+  --hu: min(var(--u), calc(100svh / 813));
+}
+.hero-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(1440 * var(--hu));
+  height: calc(813 * var(--hu));
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; top: auto; transform: none; }
+.hero-photo {
+  left: 50%;
+  bottom: 0;
+  height: min(calc(760 * var(--hu)), calc(100svh - 115 * var(--u)));
+  width: auto;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.hero-tag {
+  top: auto;
+  bottom: calc(16 * var(--hu));
+  width: 50%;
+  text-align: center;
+    font-size: calc(20 * var(--hu)) !important;
+  line-height: calc(24 * var(--hu)) !important;
+  z-index: 3;
+}
+
+/* ===== HERO – PAPIER-STRUKTUR ===== */
+.hero-paper { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.8; }
+
+/* Navigation: oben durchsichtig, nach kurzem Scrollen beige mit Papier-Struktur */
+.site-header { background-color: transparent; transition: background-color 0.3s, box-shadow 0.25s; }
+.site-header.is-solid { background-color: var(--accent); }
+.nav-paper { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; opacity: 0; transition: opacity 0.3s; }
+.site-header.is-solid .nav-paper { opacity: 0.8; }   /* gleicher Wert wie .hero-paper */
+
+/* Papier-Struktur als Ebene hinter dem Inhalt (Footer) */
+.paper-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mix-blend-mode: multiply; opacity: 0.8; }
+.contact { position: relative; isolation: isolate; }

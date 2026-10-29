@@ -3,13 +3,14 @@
    Alle Maße sind Figma-Pixel und skalieren mit der Fensterbreite:
    calc(40 * var(--u))  =  40px im Figma-Frame.
    ============================================================ */
+   
 :root {
   --u: calc(100cqw / 1440);   /* 1 Figma-Pixel */
 
   --accent: #D8C8B4;
-  --h1: #6E7C61;
-  --h2: #2F4A3A;
-  --h3: #536653;
+  --h1: #6C140E;
+  --h2: #7B1612;
+  --h3: #51100C;
   --placeholder: #E6E6E6;
 
   /* ---- Abstände: gelten überall gleich, hier zentral ändern ---- */
@@ -53,12 +54,13 @@ a:focus-visible { outline: 2px solid var(--h3); outline-offset: 4px; }
 
 /* ================= TYPOGRAFIE ================= */
 h2 {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 700;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
   font-size: calc(40 * var(--u));
   line-height: calc(48 * var(--u));
   color: var(--h2);
 }
+
 h3 {
   font-family: 'Manrope', sans-serif;
   font-weight: 600;
@@ -92,8 +94,10 @@ h3 {
   line-height: calc(43 * var(--u));
   color: var(--h2);
 }
+/* Projektname im beigen Header */
 .cs-header h1 {
-  font-weight: 700;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
   font-size: calc(40 * var(--u));
   line-height: calc(48 * var(--u));
   color: var(--h1);
@@ -447,4 +451,82 @@ p + .row, .row + p, p + .stage                 { margin-top: var(--gap-text-medi
 /* hidden muss auch bei flex-Layouts funktionieren */
 #robot-reset[hidden] {
   display: none;
+}
+
+/* ===== BUTTON HOVER – PROJEKTSEITEN ===== */
+
+.project-nav .button {
+  position: relative;
+  border-radius: calc(8 * var(--u));
+
+  background-image: linear-gradient(#621E14, #621E14);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+
+  transition:
+    background-size 0.4s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.project-nav .button::after {
+  content: "↗";
+  margin-left: calc(12 * var(--u));
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* Passende Pfeile */
+.project-nav .button:first-child::after {
+  content: "←";
+}
+
+.project-nav .button:last-child::after {
+  content: "→";
+}
+
+.project-nav .button:hover {
+  background-size: 100% 100%;
+  color: white;
+  transform: translateY(calc(-5 * var(--u)));
+
+  box-shadow: 0 calc(10 * var(--u))
+              calc(18 * var(--u))
+              rgba(0, 0, 0, 0.2);
+}
+
+.project-nav .button:hover::after {
+  transform: translateX(4px);
+}
+
+.project-nav .button:first-child:hover::after {
+  transform: translateX(-4px);
+}
+
+/* BUTTON-SCHRIFT – PROJEKTSEITEN */
+
+.project-nav .button {
+  font-family: 'Manrope', sans-serif;
+  font-size: calc(28 * var(--u));
+  font-weight: 600;
+  color: #621E14;
+}
+
+.project-nav .button:hover {
+  color: white;
+}
+
+/* Papier-Struktur im Header */
+.paper-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mix-blend-mode: multiply; opacity: 0.8; }
+.cs-header { position: relative; isolation: isolate; }
+
+/* Projekt-Header: Titel größer, mehr Luft dazwischen */
+.cs-header { gap: calc(16 * var(--u)); }
+.cs-header h1 {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: calc(56 * var(--u));
+  line-height: calc(64 * var(--u));
 }

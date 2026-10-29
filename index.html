@@ -6,8 +6,7 @@
   <title>Katharina Ackerl – Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Manrope:wght@600;700&family=Anton&display=swap" rel="stylesheet">  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
@@ -15,6 +14,7 @@
 
   <!-- ===== NAVIGATION (bleibt oben fixiert) ===== -->
   <header class="site-header">
+        <svg class="nav-paper" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper)"/></svg>
     <nav class="nav" aria-label="Main navigation">
       <span class="nav-pill" aria-hidden="true"></span>
       <a data-nav="home"    href="#top">HOME</a>
@@ -24,32 +24,62 @@
     </nav>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="top">
-    <h1>
-      <span class="hero-portfolio">Portfolio</span>
-      <span class="hero-name"><span>Katharina</span><span>Ackerl</span></span>
-    </h1>
+      <section class="hero" id="top">
+    <h1 class="sr-only">Katharina Ackerl – Portfolio</h1>
 
-    <!-- BILD 1: Foto von dir, freigestellt (PNG mit transparentem Hintergrund, vorher zuschneiden) -->
-    <img class="hero-photo" src="images/Sonstiges/Ich_geschnitten.png" alt="Katharina Ackerl" onerror="this.remove()">
+        <!-- Papier-Struktur im Hintergrund (nur Deko) -->
+    <svg class="hero-paper" aria-hidden="true">
+      <filter id="paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="5" seed="7" result="n"/>
+        <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="4" diffuseConstant="1.05">
+          <feDistantLight azimuth="235" elevation="55"/>
+        </feDiffuseLighting>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paper)"/>
+    </svg>
 
-    <p class="hero-tag hero-tag--left">Media Technology &amp;<br>Design Student</p>
-    <p class="hero-tag hero-tag--right">Visual Design · Video ·<br>Interactive Media</p>
+    <!-- Bühne: 1440 x 813, skaliert immer proportional und sitzt unten mittig -->
+    <div class="hero-stage">
+
+      <svg class="hero-art" viewBox="0 0 1440 813" aria-hidden="true">
+        <text x="48"  y="531" font-size="340" textLength="1319" lengthAdjust="spacingAndGlyphs" data-cap="303">PORTFOLIO</text>
+        <text x="130" y="647" font-size="95"  textLength="381"  lengthAdjust="spacingAndGlyphs" data-cap="82">KATHARINA</text>
+        <text x="330" y="732" font-size="95"  textLength="255"  lengthAdjust="spacingAndGlyphs" data-cap="82">ACKERL</text>
+        <line x1="63" y1="738" x2="1370" y2="738"/>
+      </svg>
+
+      <img class="hero-photo" src="images/Sonstiges/Ich_geschnitten.png" alt="Katharina Ackerl" onerror="this.remove()">
+
+      <p class="hero-tag hero-tag--left">Interactive Media</p>
+      <p class="hero-tag hero-tag--right">Media Technology &amp; Design Student</p>
+    </div>
   </section>
 
-  <!-- ===== ABOUT ===== -->
-  <section class="about" id="about">
-    <div class="about-text">
-      <h2>Hi, I’m Katharina</h2>
-      <p>I’m a Media Technology &amp; Design student from Austria interested in creating visual and interactive experiences across different media.</p>
-      <a class="button" href="aboutMe.html">More About Me!</a>
-    </div>
-    <!-- BILD 2: Porträt (wird als Kreis zugeschnitten, einfach ein normales Foto einsetzen) -->
-    <div class="about-photo">
-      <img src="images/Sonstiges/Lachen.jpg" alt="Portrait of Katharina Ackerl" onerror="this.remove()">
-    </div>
-  </section>
+  <!-- ===== ABOUT ME ===== -->
+<section class="about" id="about">
+
+  <div class="about-text">
+    <h2>Hi, I'm Katharina</h2>
+
+    <p>
+      I'm a Media Technology &amp; Design student from Austria
+      interested in creating visual and interactive experiences
+      across different media.
+    </p>
+
+    <a class="button" href="aboutMe.html">
+      More About Me!
+    </a>
+  </div>
+
+  <div class="about-photo">
+    <img
+      src="images/Sonstiges/Lachen1.jpg"
+      alt="Portrait of Katharina Ackerl"
+    >
+  </div>
+
+</section>
 
   <!-- ===== SELECTED WORK ===== -->
   <section class="work" id="work">
@@ -103,6 +133,7 @@
 
   <!-- ===== CONTACTS ===== -->
   <footer class="contact" id="contact">
+        <svg class="paper-layer" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper)"/></svg>
     <h2>Contacts</h2>
     <p><span class="label">Email:</span> <a href="mailto:kat.ackerl@gmail.com">kat.ackerl@gmail.com</a></p>
 <p><a class="label" href="cv/CV_KatharinaAckerl.pdf" target="_blank" rel="noopener">CV View</a> &nbsp;·&nbsp; <a class="label" href="cv/CV_KatharinaAckerl.pdf" download>CV Download</a></p>  </footer>
