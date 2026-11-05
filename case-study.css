@@ -530,3 +530,62 @@ p + .row, .row + p, p + .stage                 { margin-top: var(--gap-text-medi
   font-size: calc(56 * var(--u));
   line-height: calc(64 * var(--u));
 }
+
+/* ===== GAME BUTTON ===== */
+
+.game-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20 * var(--u));
+
+  margin-top: calc(40 * var(--u));
+  padding: calc(22 * var(--u)) calc(40 * var(--u));
+
+  background-color: var(--accent);
+  background-image: linear-gradient(#621E14, #621E14);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+
+  color: #621E14;
+  font-family: 'Manrope', sans-serif;
+  font-size: calc(28 * var(--u));
+  font-weight: 600;
+
+  border-radius: calc(8 * var(--u));
+
+  box-shadow: 0 calc(5 * var(--u))
+              calc(8 * var(--u))
+              rgba(0, 0, 0, 0.2);
+
+  transition:
+    background-size 0.4s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.game-button span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.game-button:hover {
+  background-size: 100% 100%;
+  color: white;
+  transform: translateY(calc(-5 * var(--u)));
+
+  box-shadow: 0 calc(10 * var(--u))
+              calc(18 * var(--u))
+              rgba(0, 0, 0, 0.2);
+}
+
+.game-button:hover span {
+  transform: translate(3px, -3px);
+}
+
+.game-button:focus-visible {
+  outline: 2px solid #621E14;
+  outline-offset: 4px;
+}
