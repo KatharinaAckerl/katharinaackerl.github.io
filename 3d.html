@@ -21,46 +21,40 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       text-align: center;
       font-family: 'Manrope', sans-serif;
-      font-weight: 600;
-      font-size: calc(28 * var(--u));
-      line-height: calc(34 * var(--u));
+      font-weight: 500;
+      font-size: calc(20 * var(--u));
+      line-height: calc(28 * var(--u));
+      letter-spacing: 0.04em;
       color: var(--h3);
+      padding-bottom: calc(28 * var(--u));
+      border-bottom: 1px solid rgba(98, 30, 20, 0.14);
     }
     .subnav a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
     /* Abstand zwischen untereinander stehenden Fotos */
     .row--photos { row-gap: calc(40 * var(--u)); }
 
-    .slot--room  { --sw: 1090; --sh: 612; }     /* Cozy Place: die zwei Raum-Bilder */
-    .slot--toy {
-  --sw: 850;
-  --sh: 700;
-}
-
-.slot--toy img {
-  transform: rotate(90deg);
-  width: calc(700 * var(--u));
-  height: calc(850 * var(--u));
-  max-width: none;
-
-  top: 50%;
-  left: 50%;
-  right: auto;
-  bottom: auto;
-
-  translate: -50% -50%;
-  object-fit: contain;
-}   /* Play Toy: großes Hochformat-Bild */
-    .slot--toy-s { --sw: 600;  --sh: 330; }     /* Play Toy: die zwei kleinen Bilder */
-    .slot--duck  { --sw: 580;  --sh: 510; }     /* Duck Off Thief: die zwei Bilder */
+    .slot--room  { --sw: 1120; --sh: 630; }     /* 16:9 */     /* Cozy Place: die zwei Raum-Bilder */
+    .slot--toy { --sw: 520; --sh: 775; }       /* Marktstand: Bild liegt im Original quer, wird gedreht (703:472) */
+    .slot--toy img {
+      transform: rotate(90deg);
+      width: calc(775 * var(--u));
+      height: calc(520 * var(--u));
+      max-width: none;
+      top: 50%; left: 50%; right: auto; bottom: auto;
+      translate: -50% -50%;
+      object-fit: contain;
+    }
+    .slot--toy-s { --sw: 600;  --sh: 336; }     /* Play Toy: die zwei kleinen Bilder */
+    .slot--duck  { --sw: 580;  --sh: 515; }     /* Duck Off Thief: die zwei Bilder */
     .slot--room img, .slot--toy img, .slot--toy-s img, .slot--duck img { object-position: 50% 50%; }
 
     /* Video Lizzy: mittig, schmaler als die Seite */
     .video-slot--mid {
-      width: calc(880 * var(--u));
+      width: calc(960 * var(--u));
       margin-left: auto;
       margin-right: auto;
-      aspect-ratio: 880 / 473;
+      aspect-ratio: 16 / 9;
       background: var(--placeholder);
     }
     .video-slot--mid.has-video { background: none; }
@@ -103,7 +97,7 @@
     <!-- ===== COZY PLACE ===== -->
     <section class="block" id="cozy-place">
       <h2>Cozy Place</h2>
-      <p>A cozy place can be somewhere you feel comfortable, enjoy your favorite hobby, or simply want to be.<br>As a dancer for over 11 years, my cozy place is the stage where I perform with my dance group. I have been dancing on this stage since childhood, and it holds many special memories. It is a place where I feel free and can truly be myself.<br>For this project, I recreated this special place in 3D.</p>
+      <p>A cozy place is somewhere you feel free to be yourself. As a dancer for over 11 years, mine is the stage where I perform with my dance group, full of childhood memories. For this project, I recreated it in 3D.</p>
       <div class="row row--1 row--photos">
         <!-- BILD 1: Saal bei Tag -->
         <div class="slot slot--room"><img src="images/3d/cozy place day pic.png" alt="3D recreation of the stage and hall – daylight"></div>
@@ -115,7 +109,7 @@
     <!-- ===== LIZZY RIGGING ===== -->
     <section class="block" id="rigging">
       <h2>Lizzy Rigging</h2>
-      <p>In this course, we learned the basics of character rigging. I created both FK and IK rigs for Lizzy and worked with custom controls and facial expressions to bring the character to life.</p>
+      <p>In this course I learned the basics of character rigging. I built FK and IK rigs for Lizzy, with custom controls and facial expressions that bring the character to life.</p>
       <!-- VIDEO 1: 3D Lizzy Video (IK/FK Rig + Emotions) -->
       <div class="row row--1">
         <div class="video-slot video-slot--mid">
@@ -128,7 +122,7 @@
     <!-- ===== PLAY TOY ===== -->
     <section class="block" id="play-toy">
       <h2>Play Toy</h2>
-      <p>This playful toy was one of my first 3D modeling projects.<br>I experimented with different shapes and objects, focusing on small details to make the model more interesting.</p>
+      <p>One of my first 3D modeling projects: a playful market stall, built from different shapes and objects, with small details to make it more interesting.</p>
       <div class="row row--1">
         <!-- BILD 3: der ganze Marktstand (Hochformat) -->
         <div class="slot slot--toy"><img src="images/3d/Einkaufsstand.png" alt="3D market stall toy" ></div>
@@ -143,7 +137,7 @@
     <!-- ===== DUCK OFF THIEF ===== -->
     <section class="block" id="duck-off-thief">
       <h2>Duck Off Thief</h2>
-      <p>Duck Off Thief is a game where players control a little rubber duck trying to escape from a deserted island and return to its bathtub.<br>For this project, I was responsible for creating the 3D duck character.</p>
+      <p>Duck Off Thief is a game in which a little rubber duck escapes a deserted island and returns to its bathtub. I created the 3D duck character.</p>
       <div class="row row--2">
         <!-- BILD 6-7: die Ente (links von der Seite, rechts näher) -->
         <div class="slot slot--duck"><img src="images/3d/Ente.png" alt="3D rubber duck on the island"></div>

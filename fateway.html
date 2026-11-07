@@ -6,24 +6,29 @@
   <title>Fateway – Katharina Ackerl</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="case-study.css">
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
 
   <!-- Nur für Fateway: Größen der Bildfelder (in Figma-Pixeln). Sonst gilt alles aus case-study.css -->
   <style>
+    /* ---------- Nur für Fateway ---------- */
+
     /* Banner über die ganze Seitenbreite */
     .slot--banner { --sw: 1440; --sh: 332; margin-left: calc(-1 * var(--margin)); }
     .slot--banner img { object-fit: cover; object-position: 50% 50%; }
 
-    /* die 6 Feld-Symbole (2 Spalten, 3 Reihen) */
-    .row--fields { row-gap: calc(40 * var(--u)); }
-    .slot--field      { --sw: 240; --sh: 230; }
-    .slot--field-wide { --sw: 350; --sh: 230; }     /* das STOP-Feld ist breiter */
+    /* Logo: etwas größer */
+    .split { grid-template-columns: minmax(0, 1fr) calc(480 * var(--u)); }
+    .slot--logo { --sw: 480; --sh: 206; }
+
+    /* die 6 Feld-Symbole: eine ruhige Reihe über die volle Inhaltsbreite */
+    .row--fields { display: flex; justify-content: space-between; align-items: center; }
+    .slot--field      { --sw: 177; --sh: 170; }
+    .slot--field-wide { --sw: 266; --sh: 170; }     /* das STOP-Feld ist breiter */
     .slot--field img, .slot--field-wide img { object-position: 50% 50%; }
 
-    /* Spielbrett */
-    .slot--board { --sw: 1090; --sh: 784; }
+    /* Spielbrett: volle Inhaltsbreite = das große Hauptbild der Seite */
+    .slot--board { --sw: 1280; --sh: 920; }
     .slot--board img { object-position: 50% 50%; }
 
     /* Video "Board Game in Action" */
@@ -69,7 +74,7 @@
     <section class="block split">
       <div class="split-text">
         <h2>What is Fateway</h2>
-        <p>Fateway is a hybrid board game about following your dreams. Players choose one of six characters, each with a unique personality, and explore different paths across the board. By collecting cards and playing minigames, they earn points and shape their character's journey.</p>
+        <p>Fateway is a hybrid board game about following your dreams. Players pick one of six characters, explore different paths and shape their journey through cards and minigames.</p>
       </div>
       <!-- BILD 2: Fateway-Logo -->
       <div class="slot slot--logo"><img src="images/Fateway_cropped/Portal neuLogo@3x.png" alt="Fateway logo"></div>
@@ -79,8 +84,8 @@
     <!-- ===== FIELDS ===== -->
     <section class="block">
       <h2>Fields</h2>
-      <p>The board has a total of 91 fields, each measuring 2.5 × 2.5 cm. Because of their small size, the symbols needed to be simple and easy to recognize.<br>I used different shapes and icons for each field type while keeping a consistent design with white as the main color. The fortune wheel is the only multicolored field, combining the colors of all six characters.</p>
-      <div class="row row--2 row--fields">
+      <p>91 fields, each only 2.5 × 2.5 cm, so every symbol had to be simple and instantly readable. White icons on a warm base, with one exception: the fortune wheel combines the colors of all six characters.</p>
+      <div class="row row--fields">
         <!-- BILD 3-8: von links nach rechts, Reihe für Reihe -->
         <div class="slot slot--field"><img src="images/Fateway_cropped/Portal neuField_All@3x.png" alt="Fortune wheel field"></div>
         <div class="slot slot--field"><img src="images/Fateway_cropped/Portal neuField_Ruhefeld@3x.png"         alt="Sleep field"></div>
@@ -94,7 +99,7 @@
     <!-- ===== DESIGN & LAYOUT ===== -->
     <section class="block">
       <h2>Design &amp; Layout</h2>
-      <p>I wanted the different paths to be easy to follow while still creating a balanced board design.<br>Each character has their own color and personality, which is reflected throughout the board. I used the same colors as in the app to keep the design consistent.<br>The rainbow represents the main idea of the game: following your dreams. It connects life in the city with a new world full of freedom and possibilities.</p>
+      <p>Six characters, six colors, six paths that are easy to follow. The rainbow stands for the idea of the game: following your dreams and leaving the city for a new world full of freedom.</p>
       <div class="row row--1">
         <!-- BILD 9: das ganze Spielbrett -->
         <div class="slot slot--board"><img src="images/Fateway/Portal neuBoard@3x.png" alt="The complete Fateway game board"></div>
@@ -107,7 +112,7 @@
       <!-- VIDEO 1: kurze Ausschnitte vom Spielen -->
       <div class="video-slot video-slot--wide">
         <video controls playsinline preload="metadata" src="images/Fateway/Fateway_Video.mp4"></video>
-        <span class="video-label">Short video Ausschnitte</span>
+        <span class="video-label">Video</span>
       </div>
     </section>
 

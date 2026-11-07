@@ -89,18 +89,22 @@
 
   // Zeigt Frame n einer Ebene. Fehlt die Datei oder lädt sie noch, bleibt der vorherige Frame stehen.
  function show(L, n) {
-  if (L.shown === n) return;
+    if (L.shown === n) return;
 
-  var img = L.imgs[n];
-  if (!img || img.getAttribute('data-ok') !== '1') return;
+    var img = L.imgs[n];
+    if (!img || img.getAttribute('data-ok') !== '1') return;
 
-  if (L.imgs[L.shown]) {
-    L.imgs[L.shown].classList.remove('on');
+    var prev = L.imgs[L.shown];
+    L.shown = n;
+
+    // Neuen Frame erst einblenden, wenn er fertig dekodiert ist – sonst blinkt das Bild kurz weg
+    var swap = function () {
+      if (L.shown !== n) return;
+      if (prev && prev !== img) prev.classList.remove('on');
+      img.classList.add('on');
+    };
+    if (img.decode) img.decode().then(swap, swap); else swap();
   }
-
-  img.classList.add('on');
-  L.shown = n;
-}
 
   // Dateipfad eines Frames, z. B. images/walk-boy_01.png
   function frameUrl(base, def, n) {
@@ -141,7 +145,7 @@
         var img = document.createElement('img');
         img.alt = '';
         img.decoding = 'async';
-        img.addEventListener('load', function () { img.setAttribute('data-ok', '1'); slot.classList.add('has-art'); scheduleUniform(); });
+        img.addEventListener('load', function () { img.setAttribute('data-ok', '1'); slot.classList.add('has-art'); scheduleUniform(); if (img.decode) img.decode().catch(function () {}); });
         img.addEventListener('error', function () { img.setAttribute('data-ok', '0'); img.style.display = 'none'; });
         img.src = frameUrl(base, def, n);
         box.appendChild(img);

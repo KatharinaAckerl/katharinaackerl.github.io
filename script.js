@@ -28,7 +28,7 @@
 
   function rectFor(key) {
     var u = unit(), n = nav.getBoundingClientRect(), r = links[key].getBoundingClientRect();
-    var padX = 27 * u, padY = 10 * u;
+    var padX = 20 * u, padY = 7 * u;
     return { left: r.left - n.left - padX, top: r.top - n.top - padY, width: r.width + 2 * padX, height: r.height + 2 * padY };
   }
 

@@ -15,7 +15,7 @@
 
   /* ---- Abstände: gelten überall gleich, hier zentral ändern ---- */
   --margin:         calc(80 * var(--u));    /* Rand links/rechts */
-  --gap-block:      calc(120 * var(--u));   /* zwischen zwei Abschnitten */
+  --gap-block:      calc(160 * var(--u));   /* zwischen zwei Abschnitten */
   --gap-head-text:  calc(24 * var(--u));    /* Überschrift -> Absatz */
   --gap-head-media: calc(48 * var(--u));    /* Überschrift -> Bilder */
   --gap-text-media: calc(56 * var(--u));    /* Absatz -> Button / Bild */
@@ -56,11 +56,11 @@ h2 {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: calc(96 * var(--u));
+  height: calc(72 * var(--u));
   background: var(--accent);
   transition: box-shadow 0.25s;
 }
-.site-header.is-solid { box-shadow: 0 calc(6 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.22); }
+.site-header.is-solid { box-shadow: 0 calc(2 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.10); }
 
 /* 4 gleich breite Spalten zwischen den Rändern */
 .nav {
@@ -78,9 +78,10 @@ h2 {
   position: relative;
   z-index: 1;
   font-family: 'Manrope', sans-serif;
-  font-weight: 600;
-  font-size: calc(32 * var(--u));
-  line-height: calc(40 * var(--u));
+  font-weight: 500;
+  font-size: calc(22 * var(--u));
+  line-height: calc(28 * var(--u));
+  letter-spacing: 0.01em;
   white-space: nowrap;
   color: var(--red);
 }
@@ -100,7 +101,7 @@ h2 {
 .hero {
   position: relative;
   height: calc(927 * var(--u));
-  margin-top: calc(-96 * var(--u));   /* Hero beginnt ganz oben, die Navigation liegt darüber */
+  margin-top: calc(-72 * var(--u));   /* Hero beginnt ganz oben, die Navigation liegt darüber */
   background: var(--accent);
   overflow: hidden;
 }
@@ -145,15 +146,16 @@ h2 {
   align-items: center;
 }
 .about h2 {
-  font-weight: 600;
+  font-weight: 400;
   font-size: calc(48 * var(--u));
   line-height: calc(58 * var(--u));
 }
 .about p {
+  max-width: calc(640 * var(--u));
   margin-top: var(--gap-head-text);
-  font-size: calc(36 * var(--u));
-  line-height: calc(45 * var(--u));
-  text-align: justify;
+  font-size: calc(28 * var(--u));
+  line-height: calc(42 * var(--u));
+  text-align: left;
 }
 .about-photo {
   width: calc(360 * var(--u));
@@ -492,7 +494,7 @@ h2 {
   bottom: calc(16 * var(--hu));
   width: 50%;
   text-align: center;
-    font-size: calc(20 * var(--hu)) !important;
+  font-size: calc(20 * var(--hu)) !important;
   line-height: calc(24 * var(--hu)) !important;
   z-index: 3;
 }

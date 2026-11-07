@@ -15,10 +15,10 @@
 
   /* ---- Abstände: gelten überall gleich, hier zentral ändern ---- */
   --margin:         calc(80 * var(--u));    /* Rand links/rechts */
-  --gap-block:      calc(120 * var(--u));   /* zwischen zwei Abschnitten */
-  --gap-head-text:  calc(24 * var(--u));    /* Überschrift -> Absatz */
-  --gap-head-media: calc(48 * var(--u));    /* Überschrift -> Bilder (ohne Absatz dazwischen) */
-  --gap-text-media: calc(56 * var(--u));    /* Absatz <-> Bilder */
+  --gap-block:      calc(180 * var(--u));   /* zwischen zwei Abschnitten */
+  --gap-head-text:  calc(28 * var(--u));    /* Überschrift -> Absatz */
+  --gap-head-media: calc(56 * var(--u));    /* Überschrift -> Bilder (ohne Absatz dazwischen) */
+  --gap-text-media: calc(64 * var(--u));    /* Absatz <-> Bilder */
   --gap-item:       calc(80 * var(--u));    /* zwischen gestapelten Bildern (Poster) */
   --gap-caption:    calc(24 * var(--u));    /* Bild -> Bildunterschrift */
 }
@@ -64,48 +64,58 @@ h2 {
 h3 {
   font-family: 'Manrope', sans-serif;
   font-weight: 600;
-  font-size: calc(36 * var(--u));
-  line-height: calc(43 * var(--u));
+  font-size: calc(28 * var(--u));
+  line-height: calc(36 * var(--u));
   color: var(--h3);
 }
 .cs-main p {
+  max-width: calc(720 * var(--u));     /* schmale Spalte = ruhiger Weißraum */
   font-weight: 500;
-  font-size: calc(24 * var(--u));
-  line-height: calc(33 * var(--u));
-  text-align: justify;
+  font-size: calc(22 * var(--u));
+  line-height: calc(36 * var(--u));
+  color: #2b2b2b;
+  text-align: left;
 }
 
-/* ================= HEADER ================= */
+/* ================= HEADER (schlank & modern) ================= */
 .cs-header {
-  height: calc(292 * var(--u));
+  height: calc(240 * var(--u));
   padding: 0 var(--margin);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: calc(8 * var(--u));
+  gap: calc(12 * var(--u));
   background: var(--accent);
-  box-shadow: 0 calc(6 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid rgba(98, 30, 20, 0.18);   /* dünne Linie statt dickem Schatten */
   font-family: 'Manrope', sans-serif;
 }
-.cs-header .kicker,
-.cs-header .tags {
+.cs-header .kicker {
   font-weight: 600;
-  font-size: calc(36 * var(--u));
-  line-height: calc(43 * var(--u));
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--h2);
 }
-/* Projektname im beigen Header */
+.cs-header .tags {
+  font-weight: 500;
+  font-size: calc(22 * var(--u));
+  line-height: calc(30 * var(--u));
+  color: var(--h2);
+}
+/* Projektname */
 .cs-header h1 {
   font-family: 'Anton', sans-serif;
   font-weight: 400;
-  font-size: calc(40 * var(--u));
-  line-height: calc(48 * var(--u));
+  font-size: calc(64 * var(--u));
+  line-height: calc(72 * var(--u));
+  letter-spacing: 0.01em;
   color: var(--h1);
 }
 .cs-header .subtitle {
-  font-weight: 600;
-  font-size: calc(32 * var(--u));
-  line-height: calc(40 * var(--u));
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: calc(28 * var(--u));
   color: var(--h1);
 }
 
@@ -123,15 +133,18 @@ h3 {
 }
 .meta dt {
   font-weight: 600;
-  font-size: calc(20 * var(--u));
-  line-height: calc(24 * var(--u));
+  font-size: calc(14 * var(--u));
+  line-height: calc(20 * var(--u));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a7f73;
 }
 .meta dd {
-  margin-top: calc(8 * var(--u));
+  margin-top: calc(10 * var(--u));
   font-family: 'Manrope', sans-serif;
-  font-weight: 600;
-  font-size: calc(36 * var(--u));
-  line-height: calc(50 * var(--u));
+  font-weight: 500;
+  font-size: calc(26 * var(--u));
+  line-height: calc(36 * var(--u));
   color: var(--h3);
 }
 
@@ -159,6 +172,14 @@ p + .row, .row + p, p + .stage                 { margin-top: var(--gap-text-medi
   line-height: calc(43 * var(--u));
   color: var(--h2);
 }
+
+/* Bildnachweis unter dem Logo */
+.image-credit {
+  font-size: calc(14 * var(--u));
+  line-height: calc(20 * var(--u));
+  color: #8a7f73;
+}
+.split > .image-credit { grid-column: 2; justify-self: center; margin-top: calc(16 * var(--u)); }
 
 /* ---- Text links, Bild/Logo rechts ---- */
 .split {
@@ -219,10 +240,15 @@ p + .row, .row + p, p + .stage                 { margin-top: var(--gap-text-medi
 /* Größen in Figma-Pixeln */
 .slot--walk     { --sw: 280; --sh: 320; }
 .slot--lineup   { --sw: 200; --sh: 320; }
-.slot--char     { --sw: 360; --sh: 400; }
-.slot--logo     { --sw: 515; --sh: 351; }
-.slot--poster-l { --sw: 894; --sh: 604; }
-.slot--poster-p { --sw: 550; --sh: 929; }
+.slot--char     { --f: 1; --sw: calc(360 * var(--f)); --sh: calc(400 * var(--f)); }
+/* Figuren-Größe je Gruppe: --f ist der Vergrößerungsfaktor (alles darin skaliert gleich mit) */
+.row--3 .slot--char { --f: 1.15; }   /* drei Aliens nebeneinander */
+.row--2 .slot--char { --f: 1.3; }    /* zwei Astronauten */
+.row--1 .slot--char { --f: 1.15; }   /* Roboter-Animation allein */
+.split .slot--char  { --f: 1.2; }    /* Roboter neben dem Text */
+.slot--logo     { --sw: 440; --sh: 300; }
+.slot--poster-l { --sw: 960; --sh: 679; }   /* 3370:2384 */
+.slot--poster-p { --sw: 600; --sh: 848; }   /* 2384:3370 */
 .slot--logo img, .slot--poster-l img, .slot--poster-p img { object-position: 50% 50%; }
 
 /* ================= LAUF-BÜHNE (Figuren gehen über die ganze Seitenbreite) ================= */
@@ -329,12 +355,12 @@ p + .row, .row + p, p + .stage                 { margin-top: var(--gap-text-medi
   width: 100%;
   transform: translateX(-50%) scale(1.40);
   transform-origin: center bottom;
-  translate: 0 calc(100 * var(--u));
+  translate: 0 calc(100 * var(--u) * var(--f, 1));
 }
 
 /* Yellow etwas tiefer setzen */
 .slot[data-anim="alien-yellow"] .clip {
-  translate: 0 calc(140 * var(--u));
+  translate: 0 calc(140 * var(--u) * var(--f, 1));
   justify-self: center;
 }
 
@@ -521,15 +547,6 @@ p + .row, .row + p, p + .stage                 { margin-top: var(--gap-text-medi
 /* Papier-Struktur im Header */
 .paper-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mix-blend-mode: multiply; opacity: 0.8; }
 .cs-header { position: relative; isolation: isolate; }
-
-/* Projekt-Header: Titel größer, mehr Luft dazwischen */
-.cs-header { gap: calc(16 * var(--u)); }
-.cs-header h1 {
-  font-family: 'Anton', sans-serif;
-  font-weight: 400;
-  font-size: calc(56 * var(--u));
-  line-height: calc(64 * var(--u));
-}
 
 /* ===== GAME BUTTON ===== */
 
