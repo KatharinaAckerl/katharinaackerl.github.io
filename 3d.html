@@ -63,6 +63,23 @@
 
     /* großes Bild und danach das Bilderpaar: gleicher Abstand wie zwischen gestapelten Bildern */
     .row + .row { margin-top: var(--gap-item); }
+
+    /* ===== 3D CREDITS ===== */
+
+.cs-main > .model-credit {
+  margin-top: calc(16 * var(--u));
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(12px, calc(16 * var(--u)), 16px);
+  line-height: 1.5;
+  font-weight: 500;
+  text-align: center;
+  color: #777;
+}
+
+/* Abstand zum ersten Projekt */
+.cs-main > .model-credit + section {
+  margin-top: calc(100 * var(--u));
+}
   </style>
 </head>
 <body>
@@ -94,6 +111,12 @@
       <a href="#duck-off-thief">Duck Off Thief</a>
     </nav>
 
+    <!-- ===== 3D CREDITS ===== -->
+<p class="model-credit">
+  All 3D models in Cozy Place, Play Toy, and Duck Off Thief
+  were created by me in Blender. Textures were sourced externally.
+</p>
+
     <!-- ===== COZY PLACE ===== -->
     <section class="block" id="cozy-place">
       <h2>Cozy Place</h2>
@@ -109,8 +132,11 @@
     <!-- ===== LIZZY RIGGING ===== -->
     <section class="block" id="rigging">
       <h2>Lizzy Rigging</h2>
-      <p>In this course I learned the basics of character rigging. I built FK and IK rigs for Lizzy, with custom controls and facial expressions that bring the character to life.</p>
-      <!-- VIDEO 1: 3D Lizzy Video (IK/FK Rig + Emotions) -->
+        <p>
+          In this course, I learned the basics of character rigging.
+          Using an existing character model, I created FK and IK rigs,
+          custom controls, and facial expressions to bring Lizzy to life.
+        </p>      <!-- VIDEO 1: 3D Lizzy Video (IK/FK Rig + Emotions) -->
       <div class="row row--1">
         <div class="video-slot video-slot--mid">
           <video controls playsinline preload="metadata" src="images/3d/Lizzy_Video.mp4"></video>
